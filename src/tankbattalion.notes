@@ -1,0 +1,1968 @@
+D 0x4000 0x4020 cabecera  Cabecera del cartucho: AB, INIT 0x4020, y el nombre
+D 0x40FC 0x4104 registros_vdp  Los registros 0-7 del VDP (0x402E): SCREEN 1, nombres 0x2C00, colores 0x2F80, patrones 0x2000, atributos de los sprites 0x2F00, sprites en 0x1800 de 16x16; R1 = 0xC2, sin interrupcion todavia
+D 0x4104 0x4110 score_sin_uso  "@@@@@", 0, "SCORE", 0 en ASCII: nadie lo lee (el juego no tiene letras ASCII: su SCORE son los caracteres 0x23-0x27)
+D 0x469B 0x46AA colores_titulo  15 bytes de la tabla de colores del titulo, a 0xEF80 (0x4127); cada uno pinta ocho caracteres
+D 0x46AA 0x46C7 textos_titulo  Los textos del titulo para 0x4503: cuantos caracteres, el primero (van seguidos) y la casilla; acaba en 0
+F 0x46AA 4
+D 0x46C7 0x46D8 textos_panel  Los rotulos fijos del panel de la derecha: "HI-", "SCORE", "SCORE" y "ROUND" (0x4503)
+F 0x46C7 4
+D 0x46D8 0x46ED iconos_enemigos  Los 20 tanques que quedan, en cinco filas de cuatro caracteres 0x28-0x2B (0x4503)
+F 0x46D8 4
+D 0x46ED 0x46F2 texto_game_over  " GAME OVER ": 11 caracteres desde el 0x14, en la fila 11 (0x4503)
+D 0x46F2 0x46FB plantilla_jugador  El tanque del jugador al empezar: activo, clase 0, rumbo 2 (arriba), fila 0x24, columna 0x10 (en medias casillas), su casilla 0xEE48 y nada que borrar
+D 0x46FB 0x4704 plantilla_base  La base: activa, clase 4, fila 0x2A, columna 0x16 (en medias casillas), casilla 0xEEAB
+D 0x4704 0x4709 clases_enemigos  La clase de los 20 enemigos de cada ronda, dos bits cada uno: 17 de la 1, el 7 y el 13 de la 2 y el 20 de la 3 (0x4593)
+D 0x4709 0x4729 tabla_mapas  Los mapas de las rondas 1 a 16, 16 punteros; 0 es una ronda sin paredes (la 3, la 7, la 11 y la 15)
+F 0x4709 w8
+D 0x4729 0x476B mapa_1  Mapa de la ronda 1: 22 filas de 24 casillas, un bit cada una; a 1, ladrillo
+F 0x4729 3
+D 0x476B 0x47AD mapa_2  Mapa de las rondas 2, 12 y 14
+F 0x476B 3
+D 0x47AD 0x47B6 mapa_2_sobra  Tres filas de mas tras las 22 del mapa 0x476B (la pared de la base otra vez): no las lee nadie
+F 0x47AD 3
+D 0x47B6 0x47F8 mapa_3  Mapa de las rondas 4 y 9
+F 0x47B6 3
+D 0x47F8 0x483A mapa_4  Mapa de las rondas 5, 10 y 13
+F 0x47F8 3
+D 0x483A 0x487C mapa_sin_uso  Un mapa entero de 22 filas al que no apunta la tabla 0x4709: no sale en ninguna ronda
+F 0x483A 3
+D 0x487C 0x48BE mapa_6  Mapa de la ronda 6
+F 0x487C 3
+D 0x48BE 0x4900 mapa_7  Mapa de las rondas 8 y 16
+F 0x48BE 3
+D 0x4900 0x4920 dificultad_rondas  La dificultad de las rondas 1 a 16, dos bytes cada una: seis numeros de 2 bits, el juego que toca de cada una de las seis tablas de 0x4920 (0x45AE)
+F 0x4900 2
+D 0x4920 0x4930 enemigos_a_la_vez  Cuantos enemigos puede haber a la vez: cuatro juegos de cuatro, segun el tiempo de la ronda (menos de 20 segundos, de 40, de 60 y mas)
+F 0x4920 4
+D 0x4930 0x4940 espera_enemigo  Cuadros entre un enemigo y el siguiente, por tiempo de la ronda
+F 0x4930 4
+D 0x4940 0x4950 seguir_recto  De 256 veces, cuantas sigue recto un enemigo que va al azar, por tiempo de la ronda
+F 0x4940 4
+D 0x4950 0x4960 punteria  De 256 veces, cuantas dispara un enemigo alineado con la base (con el jugador, 64 mas), por tiempo de la ronda
+F 0x4950 4
+D 0x4960 0x4970 espera_disparo  Cuadros entre dos disparos sin apuntar, por tiempo de la ronda
+F 0x4960 4
+D 0x4970 0x4980 ganas_de_perseguir  De 256 veces, cuantas va un enemigo a por el jugador o la base en vez de al azar; aqui no manda el tiempo sino los enemigos que quedan (menos de 5, de 10, de 15 y mas)
+F 0x4970 4
+D 0x4980 0x498C colores_partida  Los colores de los caracteres 0x28-0x87 en la partida, a 0xEF85 (0x4162)
+D 0x498C 0x4990 forma_2x2  Pasos para pintar un bloque de 2x2 casillas con 0x455B; acaba en 0
+D 0x4990 0x4996 forma_3x2  Pasos para un bloque de 3 de ancho y 2 de alto (tanque entre dos columnas)
+D 0x4996 0x499C forma_2x3  Pasos para un bloque de 2 de ancho y 3 de alto (tanque entre dos filas)
+D 0x499C 0x49A4 forma_muro_base  Pasos para el muro de ladrillo que rodea la base
+D 0x49A4 0x49E9 logotipo  El logotipo "TANK BATTALION" en ladrillos: seis tiras (cuantos caracteres, la casilla y un caracter en cada nibble, el bajo primero: 0 nada, n el 0x67 + n)
+D 0x49E9 0x49F1 parpadeos  Lo que parpadea cada 16 cuadros (0x4352): el dibujo de la base (0x50 o el 0x14, en blanco) y el rotulo SCORE (0x23 o nada), cada uno con su paso
+F 0x49E9 4
+D 0x49F1 0x49F6 forma_5  Pasos para cinco casillas seguidas (el rotulo SCORE que parpadea)
+D 0x49F6 0x49FA colores_ladrillo  El color de los ladrillos: uno cada cuatro rondas (0x456C)
+D 0x49FA 0x49FE colores_parpadeo  Los cuatro colores del enemigo de clase 2 y del jugador cuando se transforma
+D 0x4B6E 0x4B70 codigo_muerto_1  `and a` / `ret nz` tras un salto sin condicion: no llega nadie
+D 0x4C2E 0x4C32 entradas_orden  Las dos entradas de los enemigos (0x21 izquierda, 0x34 derecha) en los dos ordenes en que se prueban
+D 0x4C32 0x4C42 plantillas_enemigo  Un enemigo recien salido por la izquierda y por la derecha: activo, clase, rumbo 6 (abajo), fila, columna, casilla y nada que borrar
+F 0x4C32 8
+D 0x4C42 0x4C47 casillas_entrada  Las cuatro casillas que tienen que estar libres para que salga; acaba en 0
+D 0x4C47 0x4C4F salida_disparo  Donde nace el disparo respecto al tanque, (y, x) en puntos, por rumbo
+F 0x4C47 2
+D 0x4C4F 0x4C55 turno_disparo  El enemigo que mira si dispara en cada cuadro (desplazamiento desde 0xE340)
+D 0x4C55 0x4C59 dibujo_abajo  El primer caracter del tanque que mira abajo, por clase
+D 0x4ED2 0x4EDA pasos  Un paso de tanque por rumbo: (columna, fila)
+F 0x4ED2 2
+D 0x4EDA 0x4EE2 rastro  Las dos casillas que hay que borrar al acabar un paso, por rumbo
+F 0x4EDA 2
+D 0x4EE2 0x4EEB vecinas  Las ocho casillas de alrededor de un tanque, de dos en dos: abajo, izquierda, arriba, derecha; acaba en 0
+D 0x4EEB 0x4EFB esquinas  Para el jugador que dobla una esquina: que dos vecinas mirar, por rumbo que lleva y rumbo que pide (0x4CA7)
+F 0x4EEB 4
+D 0x4EFB 0x4F03 ordenes_rumbo  Ocho ordenes en que probar los cuatro rumbos, dos bits cada uno, empezando por los bajos; por el sector en que cae el objetivo (0x4E78)
+D 0x5013 0x5017 dibujo_tanque  El primer caracter de cada clase de tanque cuando cae justo en las casillas (jugador 0xD8; enemigos 0x60, 0x88 y 0xB0)
+D 0x5017 0x501B dibujo_tanque_medio  Lo mismo cuando esta entre dos casillas
+D 0x501B 0x5023 turno_mover  Que tanque se mueve en cada cuadro de ocho: el jugador en dos y cada enemigo en uno
+D 0x5023 0x504B velocidad_disparo  Lo que avanza un disparo por cuadro, (y, x) en puntos, por rumbo: cinco juegos (jugador 2, enemigos 1, 2 y 4, jugador con la segunda mejora 5)
+F 0x5023 8
+D 0x504B 0x5052 borra_medio  Para borrar un tanque que estalla entre dos casillas: las dos que sobran del 2x2 (0x4F97)
+D 0x51A9 0x51FB letras_titulo  Los 82 caracteres 0x14-0x65 del titulo: cada byte es una letra de la lista de 0x5344 (0 deja el hueco)
+D 0x51FB 0x5227 letras_partida  Los 44 caracteres 0x28-0x53 de la partida, con la misma lista: iconos, borde, ladrillos y base
+D 0x5227 0x5237 giros_tanque  Como sacar los otros tres rumbos girando el tanque que mira a la derecha: destinos de cada cuarto para 0x515F; 0xFF pasa al cuarto siguiente y 0xFE acaba
+D 0x5237 0x524F giros_medio  Lo mismo para el tanque entre dos casillas (seis caracteres)
+D 0x52BC 0x52DC grafico_estallido_1  El primer estallido del tanque: un cuarto de 16x16 (0x526A); los otros tres se sacan girandolo
+D 0x52DC 0x52FC grafico_estallido_2  El segundo estallido, tambien un cuarto (0x5273)
+D 0x52FC 0x531C grafico_disparo  El sprite del disparo, el 0x2C: un cuadrado de 3x3 puntos
+D 0x531C 0x532C giros_sprite_32  Los giros del cuarto de estallido (0x52B5)
+D 0x532C 0x5330 giros_sprite_8  Los giros de los sprites de un cuarto de 8x8 (0x529E)
+D 0x5330 0x534C letras_puntos  Los sprites 0x30-0x48, los puntos de cada tanque (30, 60, 150, 300, 800, 1600 y 5000), hechos con las cifras pequenas 0x5544
+F 0x5330 4
+D 0x534C 0x5544 juego_letras  Los patrones de 8 bytes del juego: el numero n esta en 0x5344 + 8 * n. Blanco, cifras, letras, la base rota, el logotipo de namcot, el icono de tanque, tres sprites (0x54B4-0x54CB), los nueve ladrillos (0x54EC) y dos signos
+F 0x534C 8
+D 0x5544 0x55A4 cifras_pequenas  Las cifras de los puntos (letras 0x40-0x4B): solo las usa 0x5330
+F 0x5544 8
+D 0x55A4 0x55C4 tanque_enemigo  El tanque de las clases 1 y 2, 16x16, mirando a la derecha
+F 0x55A4 8
+D 0x55C4 0x55E4 tanque_mejora_1  El tanque del jugador con la primera mejora
+F 0x55C4 8
+D 0x55E4 0x5604 tanque_clase_3  El tanque de la clase 3, el ultimo de la ronda
+F 0x55E4 8
+D 0x5604 0x5624 tanque_mejora_2  El tanque del jugador con la segunda mejora
+F 0x5604 8
+D 0x5624 0x5644 tanque_jugador  El tanque del jugador
+F 0x5624 8
+D 0x56C5 0x56D5 rumbos_mando  El rumbo de cada combinacion de las cuatro direcciones: 0 derecha, 2 arriba, 4 izquierda, 6 abajo, impares las diagonales y 8 nada
+D 0x574E 0x575E puntos  Lo que vale cada premio, dos bytes BCD (primero decenas y unidades): 0, 30, 60, 150, 300, 800, 1600 y 5000
+F 0x574E 2
+D 0x58A0 0x58A6 sitio_vidas  Donde va cada tanque de reserva, desde la casilla 0xEDF9
+D 0x5950 0x5956 punteros_sonido  Los tres punteros con que empieza cada cuadro de sonido: las fichas 0xEA70, los encargos 0xEA00 y los que suenan 0xEA20
+F 0x5950 w3
+D 0x5A0D 0x5A25 periodos  Los periodos del PSG de las doce notas, de la 0 (la, 110 Hz) a la 11 (sol sostenido)
+F 0x5A0D w6
+D 0x5A25 0x5A51 tabla_sonidos  Los once sonidos: donde estan sus notas y el canal en que salen (0xEA40 el A, 0xEA43 el B, 0xEA46 el C)
+F 0x5A25 w2
+D 0x5A51 0x5A78 musica_ronda_a  La musica de la salida, canal A: un byte por nota (la nota arriba, la octava abajo; 0xC0 silencio), 0xD0 n cambia la duracion a n cuadros y 0xFF acaba
+D 0x5A78 0x5AA3 musica_ronda_b  La musica de la salida, canal B
+D 0x5AA3 0x5ACE musica_ronda_c  La musica de la salida, canal C
+D 0x5ACE 0x5AE2 musica_final_a  La musica del GAME OVER, canal A
+D 0x5AE2 0x5AF4 musica_final_b  La musica del GAME OVER, canal B
+D 0x5AF4 0x5B08 musica_final_c  La musica del GAME OVER, canal C
+D 0x5B08 0x5B14 sonido_disparo  El disparo del jugador
+D 0x5B14 0x5B23 sonido_explosion  La explosion; sigue en 0x5B23
+D 0x5B23 0x5B28 sonido_motor  El motor del jugador: es la cola de la explosion
+D 0x5B28 0x5B34 sonido_vida_extra  La vida extra
+D 0x5BAA 0x5BAD codigo_muerto_2  `ld a,2` / `ld (de),a` tras un salto sin condicion: no llega nadie
+D 0x5DFF 0x5E0F casillas_choque  Las dos casillas de pared que toca un disparo, por rumbo; cada pareja acaba en 0
+F 0x5DFF 4
+D 0x5E0F 0x5E27 premios  El sprite de los puntos por clase de tanque (8 cada una), si se le da de frente o no (4) y la distancia (0x5C85)
+F 0x5E0F 4
+D 0x5E27 0x5E47 ladrillo_roto  En que se queda un ladrillo (0x38 entero, 0x39-0x3C medio) segun el rumbo del disparo; 0 es que desaparece
+F 0x5E27 8
+D 0x5E47 0x5EAB choque_ladrillos  Que toca un disparo, por la pareja de ladrillos que tiene delante (10 x 10): dos bits por rumbo, uno por casilla
+F 0x5E47 10
+D 0x5EAB 0x5EB3 punta_disparo  La punta del disparo respecto a su esquina, (y, x), por rumbo
+F 0x5EAB 2
+D 0x5FB8 0x5FBC dibujo_crater  Los cuatro caracteres del tanque recien alcanzado
+D 0x5FBC 0x5FD4 tabla_explosion  Los doce pasos de las explosiones: ocho del tanque y cuatro de la pared (0x5EEE)
+F 0x5FBC w4
+D 0x5FD4 0x5FDC cuartos_estallido  Lo que se mueve (y, x) para cada uno de los cuatro sprites de un estallido
+F 0x5FD4 2
+D 0x5FDC 0x5FE4 casillas_ladrillo  Las dos casillas de ladrillo que cambia un disparo, por rumbo
+F 0x5FDC 2
+D 0x5FE4 0x5FEE sonido_mejora  La mejora del tanque
+D 0x5FEE 0x6000 relleno  Relleno a 0xFF
+B 0x4020 ===== ARRANQUE, INTERRUPCION Y CORRUTINAS =====
+L 0x4020 arranque  INIT: RAM a cero, VDP, los sprites, las corrutinas de la partida y del sonido, y la interrupcion en H.KEYI
+C 0x4020 la pila de la interrupcion
+C 0x4023 0xE000-0xEDFF a cero
+C 0x4026 un byte
+C 0x4029 hasta 0xEE00
+C 0x402E los ocho registros de 0x40FC
+C 0x4031 B = 8 registros, C = 0 el primero
+C 0x4035 el valor de este registro
+C 0x403B el siguiente
+C 0x403E ningun sprite a la vista
+C 0x4041 los sprites a la VRAM 0x1800
+C 0x4044 pila en 0xE840-0xE87F
+C 0x4047 la partida empieza en 0x4110
+C 0x404A corre hasta que cede por primera vez
+C 0x404D pila en 0xE880-0xE8BF
+C 0x4050 el sonido empieza en 0x58A6
+C 0x4056 R7 = 0xB8: los tres tonos, sin ruido
+C 0x405D el codigo de `jp`
+C 0x405F H.KEYI = jp 0x4070
+L 0x4068 espera_interrupcion  Enciende la interrupcion (R1 = 0xE2) y se queda parado hasta que llega
+C 0x4068 R1 = 0xE2: pantalla y interrupcion
+L 0x406E parado  Aqui se espera; la interrupcion no vuelve, tira la pila
+L 0x4070 interrupcion  Cada cuadro: sonido, mandos y, si no hay pausa, los sprites a la VRAM y un paso de la partida
+C 0x4070 la pila otra vez desde arriba: no se vuelve a 0x406E
+C 0x4073 leer el estado apaga la peticion
+C 0x4076 R1 = 0xC2: sin interrupcion mientras trabaja
+C 0x407C el sonido suena tambien en pausa
+C 0x4082 mandos, disparo y STOP
+C 0x4085 0xE010 cuenta las pulsaciones de STOP: impar es pausa
+C 0x4088 el bit 0 al acarreo
+C 0x408B en el titulo no hay pausa
+C 0x4091 en pausa solo siguen los parpadeos
+L 0x4096 cuadro_partida  Los sprites que pinto el cuadro anterior a la VRAM, la lista vacia otra vez y un paso de la partida
+C 0x4096 la tabla de RAM 0xEF00 a la VRAM 0x2F00: sprites y colores
+C 0x409C 0x80 bytes de sprites y 0x20 de colores
+C 0x40A2 los 32 sprites, fuera
+C 0x40A5 0xE048: los sprites que quedan libres, 32
+C 0x40AA el cuadro par llena la lista al derecho y el impar al reves
+C 0x40B0 desde el sprite 31 hacia atras
+L 0x40B5 lista_derecha  Desde el sprite 0 hacia delante
+L 0x40B8 lista_sitio  0xE049: donde va el proximo sprite
+C 0x40BB la partida sigue donde cedio
+L 0x40C4 borra_sprites  Los 32 sprites a la fila 0xE0, fuera de la pantalla
+C 0x40C4 B = 128 bytes, C = 0xE0
+L 0x40CF crea_corrutina  Empieza en BC una corrutina con la pila en DE-DE+0x3F; en el fondo (DE) queda la pila del que llama
+C 0x40CF HL = la pila del que llama
+C 0x40D4 se guarda en el fondo de la nueva
+C 0x40D7 la pila nueva empieza por arriba
+C 0x40DB desde aqui, pila nueva
+C 0x40DC `ret` salta a BC
+L 0x40DE sigue_corrutina  Cambia a la corrutina de la pila DE: saca del fondo por donde iba y deja en su lugar la pila de aqui
+C 0x40DE HL = la pila de aqui
+C 0x40E4 la pila que tenia la corrutina
+C 0x40E5 en su sitio, la del que llama
+C 0x40E7 y sigue donde cedio
+L 0x40E8 cede  La corrutina cede: deja su pila en el fondo y vuelve al que la llamo
+C 0x40EC DE = la pila de la corrutina
+C 0x40EE las pilas empiezan en multiplos de 64: el fondo es la direccion redondeada
+C 0x40F2 se cambian la una por la otra
+C 0x40F9 HL = la pila del que llamo
+C 0x40FB y vuelve a el
+B 0x4110 ===== LA PARTIDA =====
+L 0x4110 partida  La corrutina de la partida: record 30.000 y, por primera vez, cede
+C 0x4110 0xE002 = 3: el record empieza en 30.000 (BCD desde 0xE001)
+C 0x4117 sin pausa
+C 0x411A vuelve al arranque; lo siguiente, ya con interrupciones
+L 0x411D titulo  La pantalla del titulo: letras, colores, marcadores y logotipo, y espera el disparo
+C 0x411D las letras del titulo
+C 0x4121 fuera de partida
+C 0x4124 en el titulo no hay pausa
+C 0x4127 los 15 colores del titulo
+C 0x4132 0xE00B = 0 vidas extra dadas, 0xE00C = 255 como mucho
+C 0x4138 0xE00D = 3 y 0xE00E = 7: la primera a los 30.000; luego, cada 70.000
+C 0x413E la pantalla en blanco
+C 0x4148 textos, logotipo y marcadores
+L 0x414B titulo_espera  Un cuadro tras otro hasta que se dispara
+C 0x414E 0xE013: disparo
+C 0x4154 las letras y los tanques de la partida
+C 0x4157 el mapa de RAM 0xEC00-0xEEFF
+L 0x415A partida_nueva  El mapa en blanco y la partida desde cero: 3 tanques, ronda 1, colores y rotulos
+C 0x415E hasta 0xEF00
+C 0x4162 los colores de la partida
+C 0x416D el jugador, amarillo (0xA0)
+C 0x4175 el mapa vacio a la VRAM 0x2C00
+C 0x4181 en partida
+C 0x4186 los ocho digitos de los puntos, a cero
+C 0x418F 0xE030: ronda 0 (0x4442 le suma 1)
+C 0x4192 ni fin de partida ni base destruida
+C 0x4197 0xE00A = 1: hay que pintar los puntos
+C 0x419B 0xE061 = 2: los tanques de reserva, en BCD
+C 0x419F 0xE04D = 3 tanques contando el que juega
+C 0x41A2 180 cuadros entre enemigos hasta que mande la tabla
+C 0x41A7 el ultimo rumbo pedido: ninguno
+C 0x41AD 0xE096: GAME OVER a la vista
+C 0x41B0 sin mejora
+C 0x41B3 la ronda 1
+C 0x41B6 el borde
+C 0x41B9 los rotulos del panel
+C 0x41BF la tercera corrutina, pila 0xE800: muertes, rondas y GAME OVER
+C 0x41C5 corre hasta que cede
+L 0x41C8 cuadro  Un cuadro de la partida
+C 0x41CD desde aqui STOP hace pausa
+C 0x41D0 0xE020: hay una mejora ganada
+C 0x41D6 el tanque se transforma con todo parado
+C 0x41D9 la dificultad de este momento
+C 0x41DC muertes, fin de ronda, GAME OVER
+C 0x41E2 suena la musica de la salida: nadie se mueve
+C 0x41E8 0xE01A: parado por una muerte o un cambio de ronda
+C 0x41EE salen enemigos y disparan todos
+C 0x41F1 los disparos contra todo
+C 0x41F4 se mueve el tanque al que le toca
+L 0x41F7 cuadro_pinta  Se pinta y se mueven los disparos, las explosiones y los puntos; colores que cambian
+C 0x41F7 tanques y disparos
+C 0x41FA explosiones
+C 0x41FD marcadores y vida extra
+C 0x4200 0xE09F: los disparos que aguanta el de clase 3
+C 0x4203 su color va con lo que le queda: 8 con uno, 9 con dos...
+C 0x4205 con seis seria el 13
+C 0x4209 y se cambia por el 5
+L 0x420B color_clase_3  El color de la clase 3 a los caracteres 0xB0-0xD7
+C 0x420B el color de la tinta va en los cuatro bits altos
+C 0x4215 el reloj de la ronda: 0xE016 cuadros
+C 0x4219 60 cuadros
+C 0x421F 0xE017 segundos
+C 0x4222 se para en 61
+L 0x422A cuadro_fin  Los parpadeos y, si la partida acabo, al titulo
+C 0x422D los bits 3 y 4 de los cuadros: cambia cada 8
+C 0x4235 el color de la clase 2, que siempre parpadea
+C 0x423E 0xE032: la partida ha acabado
+C 0x4242 otra vez el titulo
+B 0x4248 ===== MUERTES, RONDAS Y GAME OVER =====
+L 0x4248 arbitro  La tercera corrutina: mira cada cuadro si han destruido la base, si han dado al jugador o si no quedan enemigos
+C 0x424B los tanques de reserva a pantalla
+L 0x424E arbitro_espera  Un cuadro
+C 0x4251 0xE033: la base destruida
+C 0x4257 0xE019: le han dado al jugador
+C 0x425B solo la base: fin
+C 0x425E las dos cosas a la vez: el tanque tambien se descuenta
+C 0x4262 la reserva que se ve, en BCD
+L 0x426E arbitro_fin  Y fin de la partida
+L 0x4271 arbitro_jugador  La base sigue: que pasa si han dado al jugador
+C 0x4275 no: puede que se acabara la ronda
+C 0x4278 un tanque menos en la reserva que se ve...
+C 0x4281 ...y en los que quedan
+C 0x4285 no quedan: fin de la partida
+C 0x4288 todo parado
+C 0x428D dos segundos
+C 0x4293 0xE04C: enemigos por destruir
+C 0x4299 tampoco quedaban enemigos: la ronda siguiente
+L 0x42A2 otra_vez  Se repite la ronda donde estaba: fuera los tanques, sin mejora, y los enemigos que habia en pantalla vuelven a la cola
+C 0x42A2 los tanques fuera; las paredes se quedan rotas
+C 0x42A5 llevaba mejora
+C 0x42AB el tanque normal otra vez
+C 0x42B1 cinco grupos de caracteres...
+C 0x42B6 ...en amarillo
+L 0x42BB otra_vez_ceros  0xE01D-0xE01F a cero, sin mejora
+C 0x42C9 el disparo, como si no estuviera apretado
+C 0x42CC los 20 de la ronda
+L 0x42D1 devuelve_enemigos  Los que estaban en pantalla (bit 2 sin bit 3) vuelven a estar por salir
+C 0x42D2 4: en pantalla; 8: destruido
+C 0x42D9 por salir
+L 0x42DC devuelve_siguiente  El siguiente de los 20
+C 0x42DF jugador y base en su sitio, y nada mas
+C 0x42E2 los que han salido...
+C 0x42E8 ...menos los que habia en pantalla
+C 0x42EF 0xE018 enemigos en pantalla y 0xE019, a cero
+C 0x42F2 0xE01A: se acaba la parada
+L 0x42F8 mira_ronda  Sin enemigos por destruir: dos segundos y la ronda siguiente
+C 0x42FC quedan: nada
+C 0x42FF todo parado
+C 0x4307 fuera paredes y tanques
+C 0x430A la ronda siguiente
+L 0x4310 game_over  Dos segundos, el rotulo GAME OVER con su musica, otros dos segundos y al titulo
+C 0x4315 dos segundos
+C 0x4318 los tanques dejan de moverse y pintarse
+C 0x431D " GAME OVER "
+C 0x4323 sin ruido
+C 0x432B los sonidos 3, 4 y 5: la musica del final
+C 0x4332 dos segundos
+C 0x4335 fuera de partida
+C 0x433A 0x423E lo ve y vuelve al titulo
+L 0x4340 cambia_tanque  El tanque de HL (32 bytes) en los caracteres 0xD8-0xFF, los del jugador
+C 0x4343 los cuatro rumbos y las medias casillas
+C 0x4346 a la VRAM
+C 0x434C 40 caracteres
+L 0x4352 parpadeos  Un cuadro mas en 0xE016; cada 16, la base y el rotulo SCORE cambian
+C 0x4355 los cuadros
+C 0x4357 el bit 4: 16 cuadros si y 16 no
+C 0x4359 0 o 4: la mitad de 0x49E9
+C 0x4361 C = el primer caracter, B = el paso
+C 0x4362 0xE021: la base ha recibido un disparo
+C 0x4369 cuando toca verla...
+C 0x436D ...los caracteres 0x4C, de otro color
+L 0x4370 parpadea_base  La base, si no esta destruida
+C 0x4373 destruida: no se pinta mas
+C 0x4379 la casilla de la base
+L 0x4382 parpadea_rotulo  El rotulo SCORE del panel
+C 0x4384 el primer caracter y el paso
+C 0x4387 fila 5, columna 26
+L 0x4390 espera_120  120 cuadros (dos segundos) cediendo
+L 0x4392 espera_cuadro  Un cuadro de los 120
+L 0x439A mejora  La mejora: con todo parado el tanque parpadea 72 cuadros, cambia de dibujo y parpadea otros 48; los disparos de los enemigos desaparecen
+C 0x439A 72 cuadros
+L 0x439C mejora_parpadeo_1  Con el tanque de antes
+C 0x439D el sonido de la mejora, una y otra vez
+C 0x43A2 el color del jugador
+C 0x43AE cual de las dos
+L 0x43BA mejora_dibujo_1  El dibujo de la primera
+L 0x43BD mejora_cambia  El dibujo nuevo a la VRAM y otros 48 cuadros
+C 0x43C0 48 cuadros
+L 0x43C2 mejora_parpadeo_2  Con el tanque nuevo
+C 0x43C3 el sonido otra vez
+C 0x43C8 el color
+C 0x43D4 la mejora que lleva
+C 0x43DA la mejor de esta ronda
+C 0x43DE ya esta hecha
+C 0x43E1 los ocho disparos de los enemigos
+L 0x43E8 mejora_disparos  Un disparo fuera
+C 0x43EA la ficha siguiente
+L 0x43F0 musica_salida  Sin ruidos y la musica de la salida (sonidos 0, 1 y 2)
+C 0x43F3 0xE910 y 0xE911: ni disparo ni explosion
+C 0x43F8 0xEA00 y 0xEA01
+C 0x43FC 0xEA02
+L 0x4400 coloca  Jugador y base en su sitio; enemigos, disparos y explosiones a cero
+C 0x4400 el jugador
+C 0x440B la base
+C 0x4416 0xE340-0xE63F a cero
+L 0x4424 borra_campo  Fuera del mapa todo lo que no sea borde, letras ni iconos (caracteres 0x38 en adelante)
+C 0x4424 las 768 casillas
+L 0x442A borra_campo_casilla  Una casilla
+C 0x442B la columna
+C 0x442D de la 25 en adelante es el panel
+C 0x4432 menos de 0x38: se queda
+C 0x4438 en RAM y en la VRAM a la vez
+L 0x443B borra_campo_siguiente  La siguiente
+L 0x4442 ronda  Ronda nueva: iconos, numero, mapa, enemigos, dificultad, colores y musica
+C 0x4442 los 20 iconos
+C 0x4448 0xE030: la ronda
+C 0x444D los disparos que aguanta la clase 3: ronda / 2 + 1
+C 0x4450 seis como mucho
+L 0x4456 ronda_numero  El numero de la ronda, en BCD, al panel
+C 0x445D uno mas
+C 0x4461 un byte, sin un cero delante
+C 0x446A las paredes
+C 0x446D enemigos y dificultad
+C 0x4470 el color de los ladrillos
+C 0x4473 jugador y base
+C 0x4476 13 bytes desde 0xE016
+L 0x447C ronda_ceros  0xE016-0xE022 a cero: reloj, enemigos, golpes a la base y mejoras
+C 0x4480 el primer enemigo sale a los 5 cuadros
+C 0x4488 180 cuadros para el primer disparo sin apuntar
+C 0x448D 20 enemigos
+C 0x4493 el disparo, suelto
+L 0x4499 borra_tanques  Fuera del campo los tanques; se quedan borde, paredes y base
+C 0x4499 las 768 casillas
+L 0x449F borra_tanques_casilla  Una casilla
+C 0x44A0 la columna
+C 0x44A2 el panel no se toca
+C 0x44A7 hasta 0x46, paredes y letras: se quedan
+C 0x44AB 0x47-0x54, fuera
+C 0x44AF 0x55-0x58, se quedan
+L 0x44B3 borra_tanques_una  Fuera, en RAM y en la VRAM
+L 0x44B8 borra_tanques_siguiente  La siguiente
+B 0x44BF ===== TITULO, MAPA Y PANEL =====
+L 0x44BF pinta_titulo  Textos, logotipo de ladrillo, record y puntos
+C 0x44C8 seis tiras
+L 0x44CA logotipo_tira  Una tira: cuantos, casilla y los caracteres en nibbles
+C 0x44CB cuantos caracteres
+C 0x44CD DE = la casilla
+L 0x44D0 logotipo_nibble  El nibble alto con B impar y el bajo con B par
+C 0x44D1 el bit 0 de lo que queda
+C 0x44D4 el byte siguiente
+C 0x44D5 el nibble bajo
+L 0x44D6 logotipo_caracter  0 en blanco; n, el ladrillo 0x67 + n
+C 0x44DA 0x68-0x70: los nueve ladrillos
+L 0x44DC logotipo_pinta  A la VRAM (esta parte no pasa por el mapa de RAM)
+L 0x44EA logotipo_alto  El nibble alto
+L 0x44F1 titulo_marcadores  El record y los puntos de la ultima partida
+C 0x44F1 fila 2, columna 17
+C 0x44FA fila 2, columna 4
+L 0x4503 pinta_textos  Textos de HL: cuantos, el primer caracter y la casilla, hasta un 0; los caracteres van seguidos
+C 0x4504 un 0 acaba
+C 0x4506 B = cuantos
+C 0x4508 A = el primer caracter
+C 0x450D HL = la casilla
+L 0x450E pinta_texto_caracter  En el mapa de RAM y, con la misma direccion, en la VRAM: 0xEC00 y 0x2C00 coinciden en los 14 bits que mira el VDP
+C 0x4513 el caracter siguiente
+C 0x4516 al texto siguiente
+L 0x451A pinta_mapa  Las paredes de la ronda y el muro de la base
+C 0x451A la ronda, de 0 a 15
+C 0x451E el mapa 17 es otra vez el 1
+C 0x4520 dos bytes por puntero
+C 0x452A 0: ronda sin paredes
+C 0x452E fila 1, columna 1
+C 0x4531 22 filas
+L 0x4533 mapa_fila  Una fila
+C 0x4534 tres bytes
+L 0x4536 mapa_byte  Ocho casillas
+L 0x4539 mapa_bit  Un bit: 1, ladrillo entero
+C 0x4539 del bit 7 al 0
+C 0x453D el ladrillo entero, 0x38
+L 0x4543 mapa_hueco  La casilla siguiente
+C 0x454B de la columna 25 a la 1 de la fila siguiente
+L 0x4552 muro_base  El muro de la base, tambien en las rondas sin paredes
+C 0x4552 fila 20, columna 10
+C 0x4558 ladrillo entero, siempre el mismo
+L 0x455B pinta_forma  Pinta desde HL una forma: C el primer caracter, B lo que cambia de uno a otro y en DE los pasos hasta un 0
+C 0x455B en RAM y en la VRAM
+C 0x4560 el paso a la casilla siguiente
+C 0x4561 0: acabado
+C 0x4566 el caracter siguiente
+L 0x456C color_ladrillo  El color de los ladrillos de la ronda: cambia cada cuatro y se repite a las 16
+C 0x456F la ronda, de 0 a 15
+C 0x4572 entre cuatro
+C 0x457D los colores de 0x38-0x3F y 0x40-0x47
+C 0x4581 en RAM y en la VRAM
+B 0x4589 ===== ENEMIGOS Y DIFICULTAD DE LA RONDA =====
+L 0x4589 prepara_enemigos  La clase de los 20 enemigos (0xE064) y las seis tablas de dificultad de la ronda (0xE110)
+C 0x4589 32 bytes a cero
+L 0x458F enemigos_ceros  Un byte a cero
+C 0x4593 cinco bytes, cuatro enemigos en cada uno
+L 0x459B clase_byte  Un byte
+L 0x459F clase_enemigo  Dos bits: la clase
+C 0x45A0 el alto
+C 0x45A1 a la clase
+C 0x45A4 el bajo
+C 0x45AE la dificultad, dos bytes por ronda
+C 0x45B4 la ronda desde 0
+C 0x45B5 las 16 primeras, en orden
+C 0x45B9 desde la 17 se repiten las rondas 9 a 16
+L 0x45BF dificultad_primeras  De la 1 a la 16
+L 0x45C1 dificultad_copia  Los dos bytes de la ronda
+C 0x45C5 las seis tablas
+C 0x45C8 a 0xE110
+C 0x45CB el primer byte: cuatro tablas
+C 0x45D4 el segundo: dos mas
+L 0x45D7 dificultad_tabla  De cada tabla, los cuatro bytes del juego que dicen los dos bits bajos
+C 0x45D9 el juego, de 0 a 3
+C 0x45DB cuatro bytes cada uno
+C 0x45E1 a 0xE110 y siguientes
+C 0x45E8 la tabla siguiente, 16 bytes mas alla
+C 0x45EE los dos bits siguientes
+L 0x45F3 dificultad_ahora  Lo que vale cada cosa ahora, segun los segundos de la ronda y los enemigos que quedan
+C 0x45F7 C = tramo de tiempo
+C 0x45F9 los segundos
+C 0x45FC menos de 20
+C 0x4601 menos de 40
+C 0x4606 menos de 60
+L 0x460B dificultad_tramo  Un valor de cada una de las cinco primeras tablas
+C 0x460F 0xE100: enemigos a la vez
+C 0x4614 las otras cuatro
+L 0x4616 dificultad_valor  0xE103 espera, 0xE106 seguir recto, 0xE109 punteria y 0xE10C disparo sin apuntar
+C 0x4616 el juego siguiente
+C 0x461B los valores van de tres en tres bytes
+C 0x4623 la sexta tabla
+C 0x4627 esta va por los enemigos que quedan
+C 0x462C menos de 5
+C 0x4631 menos de 10
+C 0x4636 menos de 15
+L 0x463B dificultad_persigue  0xE10E: las ganas de perseguir
+C 0x4643 al cambiar de tramo (20, 40 y 60 segundos)...
+L 0x4651 dificultad_adelanta  ...durante ese segundo la espera se queda a tres cuadros del final: no sale nadie, y al acabar, uno enseguida
+C 0x4656 0xE102: los cuadros que lleva esperando
+L 0x465A color_jugador  El color del jugador mientras se transforma: cambia cada 8 cuadros (B, la cuenta)
+C 0x465B los bits 3 y 4
+C 0x4663 los caracteres 0xD8-0xFF: 0xEF9B-0xEF9F
+L 0x4666 color_de_tabla  El color A de la tabla HL
+L 0x466A pinta_color  A en cinco colores seguidos (40 caracteres) desde DE - 1
+C 0x466C el primero
+C 0x4671 y los otros cuatro
+L 0x4674 pinta_borde  El borde del campo: filas 0 y 23, columnas 1 y 23
+C 0x4674 de la fila 0 a la 23
+C 0x4677 de columna en columna
+C 0x467C de la columna 1 a la 23
+C 0x467F de fila en fila
+L 0x4681 borde_par  Dos lineas de 23 casillas a la vez, separadas DE
+C 0x4683 fila 0, columna 1
+C 0x4686 el caracter 0x30
+L 0x4688 borde_casilla  Una casilla de cada linea
+C 0x468D la de enfrente
+C 0x4694 C, el paso
+B 0x49FE ===== SALEN ENEMIGOS Y DISPAROS =====
+L 0x49FE salen  Sale un enemigo si toca y disparan el jugador y los enemigos
+C 0x4A01 con mejora...
+C 0x4A05 ...el disparo del jugador es azul (5)
+C 0x4A09 sin ella, blanco (15)
+L 0x4A0B salen_disparos  El jugador; luego los enemigos, siempre en blanco
+C 0x4A11 blanco
+C 0x4A16 los que apuntan
+C 0x4A19 el que dispara porque le toca
+L 0x4A1C sale_enemigo  Un enemigo nuevo si ha pasado la espera, quedan por salir, caben en pantalla y hay una entrada libre
+C 0x4A1C 0xE102 cuenta hasta 0xE103
+C 0x4A22 0xE104: ha llegado
+C 0x4A27 los que han salido
+C 0x4A2A los 20: no quedan
+C 0x4A2D los que hay en pantalla
+C 0x4A33 contra 0xE100, los que puede haber
+C 0x4A38 por que entrada se prueba primero, al azar
+C 0x4A3B dos bytes por orden
+C 0x4A42 dos entradas
+L 0x4A44 sale_prueba  Una entrada: tiene que tener sus cuatro casillas a cero
+C 0x4A46 fila 0; la entrada ya lleva la fila 1
+C 0x4A4C las cuatro casillas
+C 0x4A53 acarreo: libres
+C 0x4A5A la otra entrada
+C 0x4A5E las dos ocupadas: se repite en el cuadro que viene (0xE104 sigue)
+L 0x4A5F sale_hueco  Una ficha libre entre las seis de 0xE340
+L 0x4A64 sale_ficha  Una ficha
+C 0x4A68 32 bytes cada una
+C 0x4A6E las seis en uso
+L 0x4A6F sale_crea  La plantilla de su entrada, su clase, su numero de orden y a pantalla
+C 0x4A72 0 izquierda, 1 derecha
+C 0x4A74 ocho bytes por plantilla
+C 0x4A7E la ficha: activo, rumbo abajo, fila, columna y casilla
+C 0x4A85 con los otros registros
+C 0x4A86 busca al primero de los 20 que no ha salido
+L 0x4A8B sale_busca  Bits 2 y 3 a cero: por salir
+C 0x4A8C 4 en pantalla, 8 destruido
+L 0x4A93 sale_numero  El numero de orden, de 1 a 20
+C 0x4A97 en pantalla
+C 0x4A9B la clase
+C 0x4A9F a la ficha, +1
+C 0x4AA0 la casilla de la plantilla, +5
+C 0x4AA7 el numero de orden, a la ficha, +9
+C 0x4AAE DE = la casilla
+C 0x4AB2 un bloque de 2x2
+C 0x4AB8 la clase
+C 0x4ABC el tanque de esa clase mirando abajo
+C 0x4AC3 0xE018: uno mas en pantalla
+C 0x4AC7 0xE01C: uno mas ha salido
+C 0x4ACC a esperar otra vez
+L 0x4AD0 cuenta_hasta  Suma 1 a (HL); si llega a (HL+1), lo pone a 0 y deja un 1 en (HL+2)
+C 0x4AD3 aun no
+C 0x4AD6 el aviso
+C 0x4ADA la cuenta, a cero
+L 0x4ADD cuatro_libres  Acarreo si las cuatro casillas de 0xE04E estan a cero
+L 0x4AE2 cuatro_libres_una  Una casilla
+C 0x4AE4 ocupada: sin acarreo
+C 0x4AE8 las cuatro libres
+L 0x4AEA dispara_jugador  El disparo del jugador: uno por pulsacion y, si se mantiene, otro cada 12 cuadros; uno a la vez en pantalla, dos con mejora
+C 0x4AEA 0xE023: el disparo, en el cuadro anterior
+C 0x4AEE ahora
+C 0x4AF4 estaba suelto: dispara
+C 0x4AF6 0xE01D: ha disparado y sigue apretado
+C 0x4AFF 0xE090: cuadros hasta repetir
+L 0x4B05 dispara_mira  Apretado, jugador en juego y ficha libre
+C 0x4B0E el jugador no esta
+C 0x4B10 su primer disparo
+C 0x4B17 con mejora, puede llevar un segundo
+C 0x4B1C la segunda ficha
+C 0x4B20 los dos en el aire
+L 0x4B22 dispara_ya  12 cuadros hasta repetir, y fuego
+L 0x4B2F disparan_enemigos  Cada enemigo mira cada 32 cuadros si esta en la fila o la columna del jugador o de la base; si lo esta, dispara o no al azar
+C 0x4B32 los cuadros, de 0 a 31
+C 0x4B34 solo los seis primeros: uno por enemigo
+C 0x4B37 a quien le toca
+C 0x4B3F las fichas de los enemigos
+C 0x4B44 no esta
+C 0x4B46 cero: alineado con uno de los dos
+C 0x4B49 con ninguno
+C 0x4B4E C = 0: con el jugador
+C 0x4B50 0xE109: la punteria
+C 0x4B55 con el jugador, 64 mas
+C 0x4B59 255 como mucho
+L 0x4B5B disparan_clase  La clase 3 tiene su punteria: 224 de 256
+C 0x4B5E el ultimo de la ronda
+L 0x4B64 disparan_azar  Al azar
+C 0x4B66 no
+C 0x4B68 una ficha de disparo libre
+C 0x4B6B las ocho en uso
+C 0x4B6C sale hacia donde mira, este donde este el blanco
+L 0x4B70 dispara_por_turno  Cada 0xE10C cuadros dispara un enemigo, por turno, aunque no apunte a nadie
+C 0x4B70 0xE10B cuenta hasta 0xE10C
+C 0x4B76 0xE10D: ha llegado
+C 0x4B7B 0xE01E: el turno
+C 0x4B81 solo hay seis enemigos: el 6 y el 7 no son nadie
+C 0x4B85 en el cuadro que viene, el siguiente
+L 0x4B87 turno_ficha  La ficha del turno: 0xE340 + 0x20 * turno
+L 0x4B8F turno_avanza  32 bytes por ficha
+C 0x4B92 el turno siguiente
+C 0x4B9A no esta: en el cuadro que viene, el siguiente
+C 0x4B9F la clase 3 dispara siempre
+C 0x4BA3 los demas, solo si no estan alineados con nadie: de eso se ocupa 0x4B2F
+L 0x4BA7 turno_dispara  Si queda ficha de disparo, fuego y a contar otra vez
+C 0x4BAF la cuenta, desde cero
+L 0x4BB3 alineado  Cero si el tanque HL esta en la fila o la columna del jugador (C = 0) o de la base (C = 1)
+C 0x4BB3 la fila del jugador
+C 0x4BBD la de la base
+L 0x4BC0 alineado_con  Cero si la fila o la columna de DE es la de HL
+C 0x4BC5 la fila
+C 0x4BCB la columna
+L 0x4BCC alineado_fin  Con las banderas de la ultima resta
+L 0x4BCE ficha_disparo  Una ficha libre entre las ocho de 0xE440, en DE; acarreo si no hay
+C 0x4BCF ocho disparos de enemigos a la vez
+L 0x4BD7 ficha_disparo_una  Una ficha
+C 0x4BDE ninguna
+L 0x4BDF ficha_disparo_hay  DE = la ficha
+L 0x4BE2 nace_disparo  El disparo DE sale del tanque HL: su clase, rumbo y sitio, en la boca del canon
+C 0x4BE8 0: es el jugador
+C 0x4BEB el ruido del disparo...
+C 0x4BF0 ...y su sonido (0xEA06)
+L 0x4BF3 nace_copia  Activo, clase, rumbo, fila y columna
+C 0x4BFA fila y columna, de medias casillas a puntos
+L 0x4BFC nace_puntos  Por 4
+C 0x4C03 el rumbo
+C 0x4C04 la boca del canon
+C 0x4C0C la Y
+C 0x4C12 la X
+C 0x4C16 su casilla en el mapa
+C 0x4C1F el sprite 0x2C
+C 0x4C21 el color
+C 0x4C29 la edad del disparo, a cero: con ella se cuentan los puntos
+C 0x4C2B a la lista de sprites
+B 0x4C59 ===== SE MUEVEN LOS TANQUES =====
+L 0x4C59 mueve_tanque  Mueve un paso, media casilla, el tanque al que le toca en este cuadro
+C 0x4C5C las diagonales no cuentan
+C 0x4C60 0xE062: el ultimo rumbo recto pedido
+L 0x4C63 mueve_turno  A quien le toca
+C 0x4C67 no esta
+C 0x4C6A 0xE092: las medias vueltas que se le dejan dar al doblar una esquina
+L 0x4C6F mueve_decide  Por donde se puede ir; el jugador obedece al mando y los enemigos piensan
+C 0x4C72 0xE040: un 1 por cada rumbo cerrado
+C 0x4C76 0: el jugador
+C 0x4C7E sin direccion: quieto
+C 0x4C81 una diagonal...
+C 0x4C88 ...vale por el ultimo rumbo recto
+C 0x4C8B no hubo ninguno
+L 0x4C8E mueve_motor  Suena el motor
+C 0x4C91 0xEA08
+L 0x4C95 mueve_jugador  Abierto por ahi: anda
+C 0x4C98 sin acarreo, abierto
+C 0x4C9B cerrado: puede que este doblando una esquina
+C 0x4C9F ya iba hacia ahi: es una pared
+C 0x4CA2 o media vuelta
+C 0x4CAA a que casillas mirar: el rumbo que lleva por 2...
+C 0x4CAB ...y dos mas si pide izquierda o abajo
+L 0x4CB1 esquina_casillas  Las dos casillas del lado al que quiere ir
+C 0x4CB4 las ocho vecinas que leyo 0x4E1F
+C 0x4CBC la primera
+C 0x4CC2 libre
+C 0x4CC6 la segunda
+C 0x4CCB las dos cerradas: es una pared
+C 0x4CCD solo la segunda esta libre: el hueco queda delante, sigue recto
+L 0x4CD2 esquina_atras  La primera libre: si la segunda esta cerrada, se ha pasado el hueco por medio paso
+C 0x4CD9 las dos libres
+C 0x4CDB a medio camino en vertical
+C 0x4CE1 o en horizontal
+C 0x4CE5 no esta a medias: nada
+L 0x4CE7 esquina_vuelve  Media vuelta y a decidir otra vez, sin repetirlo mas de una vez por turno
+C 0x4CF0 el rumbo contrario
+L 0x4CFB mueve_gira  No puede andar: gira hacia donde pide
+C 0x4CFB lo que pide el mando
+C 0x4D01 entre dos filas: acaba el paso
+C 0x4D07 entre dos columnas: lo mismo
+C 0x4D0E solo cambia el rumbo
+L 0x4D10 piensa_enemigo  El enemigo elige rumbo: perseguir o ir al azar
+C 0x4D13 el jugador esta...
+C 0x4D1B ...y en la fila de arriba, donde salen los enemigos
+C 0x4D22 una de cada ocho veces...
+C 0x4D26 ...abajo, derecha, izquierda, arriba, en ese orden
+C 0x4D2B el rumbo 1 (arriba), para lo ultimo
+L 0x4D30 piensa_ganas  0xE10E de 256: persigue; si no, al azar
+C 0x4D3B los que han salido
+C 0x4D3E desde el 16, todos a por la base
+C 0x4D42 las fichas pares (0xE340, 0xE380 y 0xE3C0), a por el jugador
+C 0x4D46 el jugador arriba del todo...
+C 0x4D4B ...no se le persigue
+C 0x4D4D el jugador, la columna
+L 0x4D52 piensa_base  La base
+L 0x4D55 piensa_sector  Hacia donde cae: la diferencia de filas y de columnas
+C 0x4D57 su columna
+C 0x4D58 su fila
+C 0x4D5B B = cuanto mas abajo esta
+C 0x4D5F A = cuanto mas a la derecha
+C 0x4D60 el orden de rumbos de ese sector, a 0xE042
+C 0x4D65 el rumbo que lleva
+C 0x4D67 el contrario: para lo ultimo
+L 0x4D6B piensa_prueba  Los rumbos de 0xE042, por orden
+C 0x4D6F cuatro
+L 0x4D71 piensa_uno  Los dos bits bajos
+C 0x4D74 el apartado se deja para el final
+C 0x4D77 de 0-3 a 0-6
+C 0x4D7D abierto: por ahi
+L 0x4D80 piensa_siguiente  Los dos bits siguientes
+C 0x4D89 ninguno
+C 0x4D8A al azar no habia nada apartado: encerrado
+C 0x4D8E el apartado
+C 0x4D94 tampoco: quieto
+L 0x4D95 piensa_azar  0xE106 de 256: sigue recto si puede; si no, un orden al azar
+C 0x4D9D no sigue
+C 0x4DA0 el rumbo que lleva
+C 0x4DA5 abierto: recto
+L 0x4DA8 piensa_orden  Uno de los ocho ordenes, al azar
+C 0x4DB4 8: ningun rumbo se deja para el final
+L 0x4DB8 mira_rumbo  Acarreo si el rumbo A (0, 2, 4, 6) esta cerrado en 0xE040
+C 0x4DBA de 1 a 4 giros
+L 0x4DBF mira_rumbo_bit  El bit de ese rumbo, al acarreo
+L 0x4DC4 anda_ficha  HL = la ficha
+L 0x4DC7 anda_atras_2  HL venia de la columna
+L 0x4DC8 anda_atras  HL, a la ficha otra vez
+L 0x4DCA anda  Un paso hacia A: 0xE041 es el rumbo con que se mueve; si esta entre dos casillas, acaba el paso que tenia
+C 0x4DCC el mismo
+C 0x4DCF la suma de dos contrarios es multiplo de 4
+C 0x4DD5 media vuelta: vale el nuevo
+L 0x4DDA anda_giro  Un giro de lado: primero, el que llevaba
+L 0x4DDE anda_rumbo  El rumbo nuevo, a la ficha
+C 0x4DE0 entre dos filas
+C 0x4DE5 entre dos columnas
+C 0x4DE9 en su casilla: vale el nuevo
+L 0x4DEA anda_paso  Media casilla en el rumbo A
+C 0x4DF0 la columna
+C 0x4DF6 la fila
+C 0x4DFB la casilla
+C 0x4E01 a la ficha, +5 y +6
+L 0x4E05 anda_medio_fila  Entre dos filas
+L 0x4E06 anda_medio  A medias: este paso lo acaba, y al pintar habra que borrar las dos casillas que deja
+C 0x4E07 que casillas quedan atras
+C 0x4E14 a la ficha, +7 y +8
+C 0x4E19 en el rumbo que llevaba
+L 0x4E1F mira_alrededor  Que rumbos estan cerrados: bit 0 derecha, 1 arriba, 2 izquierda, 3 abajo; las ocho vecinas, a 0xE04E
+C 0x4E24 el rumbo
+C 0x4E26 entre dos filas
+C 0x4E2A bajando...
+C 0x4E2E ...se mira una fila mas abajo
+L 0x4E30 alrededor_columna  Y lo mismo con las columnas
+C 0x4E36 hacia la derecha...
+C 0x4E38 ...una columna mas
+L 0x4E3A alrededor_lee  Las ocho casillas
+C 0x4E3F la casilla del tanque
+C 0x4E43 dos filas mas arriba
+C 0x4E4D cuatro parejas
+L 0x4E53 alrededor_pareja  Con que una no sea 0, cerrado
+C 0x4E59 cerrado
+L 0x4E5A alrededor_bit  Un bit por pareja: el primero acaba en el 3
+C 0x4E65 entre dos filas
+C 0x4E6A entre dos columnas
+L 0x4E70 alrededor_vertical  Entre dos filas: ni a izquierda ni a derecha
+L 0x4E74 alrededor_horizontal  Entre dos columnas: ni arriba ni abajo
+L 0x4E78 sector  El sector del objetivo (A columnas, B filas de diferencia) y su orden de rumbos, a 0xE042
+C 0x4E7A el signo, al acarreo
+C 0x4E7D el valor absoluto
+L 0x4E7F sector_columnas  C = lo que falta en columnas
+C 0x4E80 bit 2: a la izquierda
+L 0x4E88 sector_filas  A = lo que falta en filas
+C 0x4E88 bit 1: arriba
+C 0x4E8B bit 0: faltan mas columnas que filas
+C 0x4E93 ocho sectores, ocho ordenes
+L 0x4E9B lee_casillas  Copia a 0xE04E las casillas de HL + cada desplazamiento de DE, hasta un 0
+L 0x4E9E lee_casilla  Una
+C 0x4EA0 se acabo
+C 0x4EA5 lo que hay
+L 0x4EAC casilla_de_puntos  DE = la casilla de 0xEC00 del punto (D, E) de la pantalla
+C 0x4EAC de puntos a medias casillas
+L 0x4EB4 casilla_de_medias  DE = la casilla de 0xEC00 de la fila D y la columna E, en medias casillas
+C 0x4EB4 la fila
+C 0x4EB6 la columna
+C 0x4EB8 la fila por 32: sus tres bits bajos a los tres altos de E
+C 0x4EBC bit 0
+L 0x4EBE casilla_bit_1  El bit 1 de la fila
+L 0x4EC4 casilla_bit_2  El bit 2; lo que queda en D ya es la fila / 8
+L 0x4ECA casilla_mapa  Mas el principio del mapa
+B 0x4F03 ===== SE PINTAN TANQUES Y DISPAROS =====
+L 0x4F03 pinta_todo  Pinta el tanque que se acaba de mover y mueve los disparos; nada con el GAME OVER a la vista
+C 0x4F03 0xE096: el GAME OVER
+C 0x4F08 el tanque
+C 0x4F0B parado
+C 0x4F10 la musica de la salida
+C 0x4F15 los disparos
+L 0x4F18 pinta_tanque  El tanque del turno: 2x2 en su casilla, 2x3 entre dos filas o 3x2 entre dos columnas
+C 0x4F1B no esta
+C 0x4F20 A = la clase
+C 0x4F22 C = el rumbo
+C 0x4F24 entre dos filas
+C 0x4F29 entre dos columnas
+C 0x4F2D el primer caracter de la clase
+C 0x4F34 cuatro caracteres por rumbo
+C 0x4F3E la casilla
+C 0x4F42 +7: queda rastro del paso anterior
+C 0x4F46 dos filas mas arriba
+C 0x4F4D B = 0
+C 0x4F4F borra la primera
+C 0x4F54 +8: de la primera a la segunda
+C 0x4F58 y la segunda
+L 0x4F5B pinta_medio_fila  Entre dos filas: 2 de ancho y 3 de alto
+L 0x4F61 pinta_medio_columna  Entre dos columnas: 3 de ancho y 2 de alto
+L 0x4F64 pinta_medio  Los dibujos de las medias casillas
+C 0x4F6B seis caracteres por rumbo
+L 0x4F73 pinta_en_ficha  El caracter A y los siguientes con la forma DE, en la casilla de la ficha (HL en +4)
+C 0x4F75 de uno en uno
+C 0x4F79 la casilla
+L 0x4F83 borra_ficha  Quita de la partida el tanque HL; entre dos casillas, borra las dos que no tapara la explosion
+C 0x4F84 ya no esta
+C 0x4F88 entre dos filas
+C 0x4F8E entre dos columnas
+C 0x4F90 en su casilla: la explosion lo tapa entero
+L 0x4F92 borra_ficha_medio  DE = su casilla
+C 0x4F97 los pasos a las dos que sobran
+C 0x4FA0 con ceros
+L 0x4FA6 turno  HL = la ficha del tanque de este cuadro; parado, siempre la del jugador
+C 0x4FA9 parado
+C 0x4FAE la musica de la salida
+C 0x4FB3 ocho turnos
+C 0x4FB8 el jugador en el 0 y el 4: va el doble de rapido que un enemigo
+L 0x4FC2 mueve_disparos  Los diez disparos: dos del jugador y ocho de los enemigos
+L 0x4FC7 mueve_disparos_uno  Un disparo
+C 0x4FCE 32 bytes por ficha
+L 0x4FD5 mueve_disparo  Avanza el disparo HL
+C 0x4FD7 no hay
+C 0x4FD9 la clase del que lo hizo
+C 0x4FDD del jugador: 0xE099, la mejora
+C 0x4FE0 sin mejora, 0: 2 puntos por cuadro
+C 0x4FE4 con la primera, lo mismo
+C 0x4FE8 con la segunda, el juego 4: 5 puntos por cuadro
+L 0x4FEA disparo_juego  Ocho bytes por juego
+L 0x4FED disparo_avanza  Su velocidad en ese rumbo
+C 0x4FF6 la Y
+C 0x4FFD la X
+C 0x5002 la casilla
+C 0x500A el sprite y su color
+C 0x500E un cuadro mas en el aire
+C 0x5010 a la lista de sprites
+B 0x5052 ===== LETRAS, LADRILLOS Y TANQUES A LA VRAM =====
+L 0x5052 letras_del_titulo  Los caracteres del titulo: blanco, cifras y base rota (0-0x13), textos (0x14-0x65) y los ladrillos del logotipo (0x68-0x70)
+C 0x5052 los 20 primeros, tal cual
+C 0x505D 82 letras
+C 0x5068 los nueve ladrillos
+C 0x506E 72 bytes
+L 0x5076 letras_de_partida  Los caracteres de la partida: iconos, borde, ladrillos y base, el tanque alcanzado y los cuatro tanques en todos sus rumbos
+C 0x5076 44 letras
+C 0x5081 un cuarto de 8x8 y sus tres giros: caracteres 0x54-0x57
+C 0x508A la clase 1: caracteres 0x60-0x87
+C 0x5093 la clase 2, con el mismo dibujo: 0x88-0xAF
+C 0x509C la clase 3: 0xB0-0xD7
+C 0x50A5 el jugador: 0xD8-0xFF
+C 0x50AE el jugador mirando arriba, aparte: es el icono de la reserva, y no cambia con la mejora
+L 0x50B9 letras_a_vram  Los 256 caracteres a la VRAM 0x2000
+L 0x50C5 monta_tanque  Del tanque HL, que mira a la derecha (32 bytes), los 40 caracteres DE: 4 por rumbo en su casilla y 6 por rumbo entre dos
+C 0x50C6 los cuatro rumbos, a 0xE710
+C 0x50CD 16 caracteres
+C 0x50D2 ahora, entre dos casillas
+C 0x50D3 las dos mitades, la de arriba y la de abajo
+C 0x50DB un caracter en blanco
+L 0x50DB monta_fila  Una mitad corrida cuatro puntos: tres caracteres
+C 0x50E0 blanco y el izquierdo
+C 0x50E4 el izquierdo y el derecho
+C 0x50EA el derecho y blanco
+C 0x50ED la mitad de abajo
+C 0x50F6 los seis caracteres mirando a la derecha
+C 0x50F9 y sus otros tres rumbos
+C 0x50FF 24 caracteres
+L 0x5106 corre_4  Un caracter con la mitad derecha de HL y la izquierda de DE: lo que se ve al correr cuatro puntos
+C 0x5106 ocho filas
+L 0x5108 corre_4_fila  Una fila
+C 0x510C cuatro bits
+L 0x510E corre_4_bit  Un bit de DE entra en C por la derecha
+C 0x5115 el resultado
+L 0x511E pone_letras  B letras de la lista HL, una detras de otra, en DE
+L 0x5129 pone_letra  La letra (HL), ocho bytes; con 0 deja ocho bytes como estan
+C 0x512D por 8
+C 0x5133 la letra 0 estaria en 0x5344
+L 0x513D salta_letra  Ocho bytes mas alla
+L 0x5144 gira_tanque  Un dibujo de 16x16 a 0xE710 y sus tres giros detras
+L 0x5147 gira_con  Lo mismo con los giros de BC
+C 0x5148 32 bytes
+L 0x514D gira_medio  Lo mismo con el dibujo de 24x16
+C 0x5151 48 bytes
+L 0x5154 gira_copia  El dibujo a 0xE710, y a girar
+C 0x5158 el primer rumbo, tal cual
+L 0x515C gira_cuarto  Un caracter del dibujo: DE el que se gira y HL donde va
+L 0x515F gira_destino  El siguiente destino de la lista
+C 0x5160 0xFF: este caracter ya tiene sus tres giros
+C 0x5164 0xFE: acabado
+C 0x5168 0xF8 es -8
+C 0x5171 un caracter antes
+L 0x5177 gira_suma  Lo que hay que avanzar
+L 0x517C gira_hace  Gira el caracter y lo da por original para el giro siguiente
+L 0x5184 gira_siguiente  El caracter siguiente del dibujo
+L 0x518F gira_fin  Fin
+L 0x5191 gira_90  El caracter DE girado 90 grados en HL: la fila n pasa a ser la columna n
+C 0x5194 ocho filas
+L 0x5196 gira_90_fila  Una fila
+L 0x519A gira_90_bit  Cada bit, del 0 al 7, entra por la derecha de una fila
+L 0x524F sprites  Los sprites a la VRAM 0x1800: chispas de la pared, estallidos, disparo y puntos
+C 0x524F la chispa 1: sprite 0
+C 0x5258 la chispa 2: sprite 4
+C 0x5261 la chispa 3: sprite 8
+C 0x526A el estallido 1: sprites 0x0C-0x18
+C 0x5273 el estallido 2: sprites 0x1C-0x28
+C 0x527C el disparo: sprite 0x2C
+C 0x5287 los siete letreros de puntos: 0x30-0x48
+C 0x5298 76 cuartos
+L 0x529E cuatro_giros_8  El dibujo de 8x8 de HL y sus tres giros, en DE: un sprite de 16x16 con simetria de giro
+L 0x52A2 cuatro_giros  Gira y copia a DE los 32 bytes que hay en 0xE710 + A
+C 0x52A4 el dibujo y sus giros en 0xE710
+L 0x52B5 cuatro_giros_32  Un cuarto del estallido: el dibujo HL de 16x16 y sus tres giros
+B 0x5644 ===== MANDOS, AZAR Y UTILIDADES =====
+L 0x5644 lee_mandos  Los dos mandos y el teclado: 0xE012 el rumbo (8 ninguno), 0xE013 el disparo y 0xE010 las pulsaciones de STOP
+C 0x5644 R15 = 0x8F: el mando 1
+C 0x564B R14, el mando
+C 0x5654 R15 = 0xCF: el mando 2
+C 0x5660 los dos a la vez: 0 es apretado
+C 0x5662 la fila 5: Z y X
+C 0x566A la fila 8: cursores y espacio
+C 0x5672 los cursores vienen en otro orden que los mandos: el de la derecha, a C...
+C 0x5675 ...se saltan los de en medio...
+C 0x5678 ...y el de la izquierda, a C
+C 0x567B arriba y abajo, bits 0 y 1
+C 0x5681 y los otros dos, bits 2 y 3
+C 0x5682 con los mandos
+C 0x5685 a rumbo
+C 0x568C 0xE012
+C 0x568F Z, el bit 7, al 0
+C 0x5696 y espacio, el bit 0
+C 0x5697 solo ese bit
+C 0x569D X, el bit 5
+C 0x56A2 con los botones de los mandos, bits 4 y 5
+C 0x56A3 a los bits 0 y 1
+C 0x56A7 todo junto
+C 0x56A8 1 es apretado
+C 0x56AE la fila 7
+C 0x56B3 STOP, el bit 4, al acarreo
+C 0x56B7 0xE00F: su historia, el mas nuevo en el bit 0
+C 0x56BF suelto y ahora apretado
+C 0x56C3 0xE010: una pulsacion mas
+L 0x56D5 azar  Un numero al azar en A: L = 5L + 1, H = 2H mas un bit que sale de sus bits altos, y la suma
+C 0x56D6 0xE014, la semilla
+C 0x56D9 L por 5 mas 1
+C 0x56DF H por 2; se mira el bit que salio y el 5
+L 0x56E9 azar_salio_1  Salio un 1: suma si el bit 5 no es 0
+L 0x56EB azar_suma  El bit nuevo
+L 0x56EC azar_guarda  La semilla nueva
+C 0x56F0 el numero
+L 0x56F3 pon_sprite  Un sprite en la lista: D la Y, E la X, C el dibujo y B el color; si no quedan de los 32, nada
+C 0x56F3 los que quedan
+C 0x56F9 donde va
+C 0x56FD el VDP pinta una linea mas abajo
+C 0x5705 en un cuadro se llena de 0 a 31 y en el otro de 31 a 0: si en una linea sobran, no faltan siempre los mismos
+C 0x570D cuatro atras de donde empezo este
+L 0x5712 pon_sprite_fin  El sitio del siguiente y uno menos
+L 0x571B suma_hl  HL = HL + A
+L 0x571F suma_hl_l  L
+L 0x5721 suma_de  DE = DE + A
+L 0x5725 suma_de_e  E
+L 0x5727 suma_bc  BC = BC + A
+L 0x572B suma_bc_c  C
+B 0x572D ===== PUNTOS, RECORD Y VIDAS =====
+L 0x572D suma_puntos  Suma a los puntos el premio A de 0x574E
+C 0x572D dos bytes por premio
+C 0x5734 0xE00A: hay que pintarlos
+C 0x5739 los puntos en BCD, 0xE005-0xE008, el ultimo el de las unidades
+C 0x573D los dos bytes del premio
+C 0x5740 y dos mas con lo que hay al principio de la tabla, que es 0: el acarreo
+L 0x5743 suma_dos  Dos bytes BCD
+L 0x5745 suma_byte  Un byte
+C 0x5747 en decimal
+L 0x575E pinta_puntos  Si han cambiado: record, vida extra y los dos marcadores al panel
+C 0x575E 0xE00A
+C 0x5763 ya esta
+C 0x5766 el record
+C 0x5769 la vida extra
+C 0x576F siete digitos: el primero no se ve
+C 0x5773 fila 3, columna 23: el record
+C 0x5779 fila 6, columna 23: los puntos
+L 0x5783 pinta_bcd_4  Cuatro bytes, con hasta seis ceros delante en blanco
+L 0x5786 pinta_bcd  B bytes BCD de DE en la casilla HL; C, los ceros de delante que se quitan
+C 0x5787 el digito alto
+C 0x578D el caracter del 0 es el 1
+C 0x5793 el bajo
+L 0x579C pinta_digito  Un digito; los ceros de delante, en blanco
+C 0x579C es un 0
+C 0x57A1 ya no se quitan mas
+C 0x57A5 en la columna 23 esta el borde: ese no se toca
+C 0x57AC en blanco
+L 0x57B0 pinta_digito_fin  La casilla siguiente
+L 0x57B2 pinta_cifra  Desde la primera cifra ya no se quitan ceros
+L 0x57BA mira_record  Si los puntos pasan del record, el record son los puntos
+C 0x57C0 cuatro bytes, del mas alto al mas bajo
+L 0x57C2 record_byte  Un byte
+C 0x57C4 menos: se queda
+C 0x57C5 mas: record nuevo
+L 0x57CC record_copia  Lo que queda por copiar (lo anterior es igual)
+C 0x57D4 0xE009 = 1: nadie lo mira
+L 0x57D8 mira_vida_extra  Vida extra si se llega a 0xE00D decenas de millar
+C 0x57D8 las que ya se han dado
+C 0x57DE 0xE00C, el tope: 255
+C 0x57E0 0xE006: centenas y decenas de millar, en BCD
+C 0x57E6 contra la proxima
+C 0x57EC la primera...
+C 0x57EE ...pone el limite a cero: la segunda sera a los 70.000
+L 0x57EF vida_cuenta  Una dada mas, hasta 255
+L 0x57F7 vida_limite  La proxima, 70.000 puntos mas alla
+C 0x57FA 0xE00E = 7
+C 0x57FF pasado el millon, 0xFF: no hay mas
+L 0x5801 vida_suma  Un tanque mas
+C 0x5804 255 es el maximo
+C 0x5809 la reserva que se ve
+C 0x5814 el sonido de la vida extra (0xEA09)
+L 0x5817 pinta_reserva  La reserva: hasta seis tanques en el panel; con siete o mas, uno y el numero
+C 0x581A sin contar el que juega
+C 0x581E siete o mas
+C 0x5824 ninguno
+C 0x5828 el tanque del jugador mirando arriba...
+C 0x582B ...en los caracteres 0x58-0x5B
+L 0x5835 reserva_tanque  Un tanque de la reserva
+C 0x5838 fila 15, columna 25
+C 0x583E desde el caracter 0x58
+L 0x584C reserva_huecos  Los sitios que sobran, en blanco
+C 0x584E seis menos los que hay
+L 0x5851 reserva_hueco  Un sitio
+C 0x585A cuatro ceros
+L 0x5869 reserva_numero  Siete o mas: el tanque, "=" y el numero
+C 0x586B al llegar a siete se quitan los seis
+C 0x586E el tanque mirando arriba entre dos filas: seis caracteres
+C 0x587A fila 16, columna 25
+C 0x5889 el caracter 0x1F, "="
+C 0x588F 0xE061, la reserva en BCD
+C 0x5897 dos cifras, sin el cero de delante
+B 0x58A6 ===== EL SONIDO =====
+L 0x58A6 sonido  La corrutina del sonido: un paso por cuadro. Manda al PSG lo del cuadro anterior y prepara el siguiente recorriendo los once sonidos
+C 0x58A6 un cuadro
+C 0x58A9 0xEA40: periodo y volumen de los tres canales
+C 0x58AD tres canales
+L 0x58AF sonido_tono  R0-R5: los periodos
+C 0x58B4 el byte alto
+C 0x58BA se salta el volumen
+C 0x58BE los volumenes
+C 0x58C1 R8-R10
+L 0x58C5 sonido_volumen  Un canal
+C 0x58CF todo a cero: el que no suene en este paso, calla
+C 0x58DC los tres punteros al principio
+C 0x58E7 0xE910 disparo, 0xE911 explosion y 0xE912, que nadie enciende
+L 0x58ED sonido_ruidos  Los bits 0 de los tres, a los bits 5, 6 y 7
+C 0x58F4 disparo o explosion
+C 0x58F8 ninguno: R7 = 0xB8, solo tonos
+L 0x58FD sonido_ruido  Con ruido
+C 0x58FD falta un `and a`: las banderas son las del `and 60h` y no salta nunca
+C 0x5902 siempre el periodo 0x1E
+L 0x5907 sonido_ruido_14  El otro periodo, 0x14: no llega nadie
+L 0x5909 sonido_r6  R6: el periodo del ruido
+C 0x590E R7 = 0xA2: ruido en A y B, tono en A y C
+L 0x5910 sonido_mezcla  R7: que suena en cada canal
+C 0x5916 los once sonidos de la tabla
+C 0x591C 0x0B = 11
+L 0x591F sonido_uno  Un sonido
+C 0x5923 0xEA66 sus notas y 0xEA68 su canal
+C 0x592E un cuadro de este sonido
+C 0x5931 su ficha, 9 bytes
+C 0x593B su encargo
+C 0x5942 su bandera de que suena
+L 0x5956 paso_sonido  Un cuadro del sonido: si es un encargo nuevo, empieza; saca el periodo y el volumen, y cuenta la nota
+C 0x5956 el encargo
+C 0x595B nada
+C 0x5960 ya sonaba
+C 0x5963 desde ahora
+C 0x5967 el puntero de las notas, a la ficha
+C 0x596E la primera nota
+L 0x5971 paso_salida  El periodo de la ficha, a su canal; el que venga despues en el mismo canal lo pisa
+C 0x5976 el byte alto
+C 0x5979 el bajo
+C 0x5981 cuatro bits
+C 0x5987 lo que ha caido el volumen
+C 0x5988 15: silencio
+C 0x598C un punto menos por cuadro
+L 0x598D paso_volumen  El volumen es 15 menos lo que ha caido: el primer cuadro sale a 14
+C 0x5995 los cuadros que quedan de la nota
+C 0x5997 la siguiente
+C 0x599A no era el final
+C 0x599D el encargo, cumplido
+C 0x59A7 tampoco hay `and a` aqui: vienen las banderas del `cp 0FFh`, y siempre salta
+C 0x59AC no llega nadie
+L 0x59AD paso_calla_ruido  Al acabar cualquier sonido se quita el ruido de la explosion
+L 0x59B3 nota_siguiente  Lee la nota siguiente en la ficha; A = 0xFF si se acabo
+C 0x59B9 los doce periodos
+C 0x59BD 0xFF: el final
+C 0x59C1 el nibble alto: la nota
+C 0x59C7 dos bytes por periodo
+L 0x59CD nota_periodo  C el byte bajo y A el alto
+C 0x59D4 a la ficha, +2 y +3
+C 0x59DA el nibble bajo: la octava
+L 0x59DF nota_octava  Cada octava, la mitad de periodo
+L 0x59E7 nota_duracion  0xD0 n detras de la nota cambia la duracion desde ahora
+C 0x59EC no la cambia
+C 0x59F0 la que habia
+L 0x59F3 nota_duracion_nueva  La nueva, a la ficha, +6
+L 0x59F7 nota_cuenta  Los cuadros que quedan, +4
+C 0x59FC 0xC0 es un silencio
+C 0x5A00 el volumen caido del todo
+L 0x5A04 nota_suena  El volumen, arriba
+L 0x5A06 nota_puntero  Por donde va
+B 0x5EB3 ===== EXPLOSIONES =====
+L 0x5EB3 explosiones  Las 16 explosiones: ocho de tanque y ocho de pared
+L 0x5EB8 explosiones_una  Una
+L 0x5EC7 explosion  Un cuadro de la explosion HL: cada ocho cambia de paso
+C 0x5EC9 no hay
+C 0x5ECA 0xE047: la ficha
+C 0x5ED0 la Y y la X
+C 0x5ED4 B la clase y C el sprite de los puntos
+C 0x5ED9 la cuenta
+C 0x5EDA un cuadro mas
+C 0x5EDB entre ocho y por dos: el paso
+C 0x5EE0 +7: 0x10 si es de pared, y salta ocho pasos
+C 0x5EEE al paso, con la Y y la X en DE
+L 0x5EEF estalla_0  Tanque, paso 0: el ruido y el tanque convertido en crater
+C 0x5EF1 el ruido
+C 0x5EF4 el sonido 7
+C 0x5EFB los cuatro caracteres
+L 0x5F01 estalla_casilla  Una casilla
+L 0x5F10 estalla_1  Paso 1: el estallido pequeno, en rojo oscuro
+L 0x5F15 estalla_2  Paso 2: el grande, en rojo claro
+L 0x5F1A estalla_3  Paso 3: otra vez el pequeno
+L 0x5F1D estallido  Los cuatro sprites, uno en cada esquina
+L 0x5F22 estallido_cuarto  Un sprite
+C 0x5F24 la Y
+C 0x5F28 la X
+C 0x5F2F el cuarto siguiente
+L 0x5F37 estalla_4  Paso 4: la base queda en ruinas; de un enemigo, sus puntos; y las casillas, libres
+C 0x5F38 la base
+C 0x5F3C el jugador no da puntos
+C 0x5F3F en blanco
+L 0x5F44 estalla_limpia  Cuatro casillas a cero
+L 0x5F47 estalla_pinta  2x2 en su casilla
+L 0x5F51 estalla_base  La base rota: los caracteres 0x10-0x13
+L 0x5F56 estalla_5  Pasos 5 y 6: los puntos siguen a la vista si era de clase 1 o 2; los de la clase 3 solo se ven en el paso 4
+C 0x5F57 la clase 1
+C 0x5F5B la clase 2
+L 0x5F5E estalla_puntos  En blanco
+L 0x5F63 estalla_7  Paso 7: se acabo
+L 0x5F69 rompe_0  Pared, paso 0: la chispa pequena
+L 0x5F6F rompe_1  Paso 1: la segunda
+L 0x5F75 rompe_2  Paso 2: la grande
+L 0x5F7B rompe_3  Paso 3: se acabo, y el ladrillo cambia
+C 0x5F82 la punta del disparo
+C 0x5F89 la Y
+C 0x5F8D la X
+C 0x5F8F su casilla
+C 0x5F94 las dos casillas de ese rumbo
+C 0x5FA1 lo que queda en la primera
+C 0x5FA2 no se toca
+C 0x5FA6 en RAM y en la VRAM
+L 0x5FAA rompe_segunda  La segunda
+C 0x5FB1 no se toca
+B 0x5B34 ===== CHOQUES =====
+L 0x5B34 choques  Cada disparo contra las explosiones, los tanques, la base y las paredes
+C 0x5B34 dos del jugador y ocho de los enemigos
+L 0x5B39 choque_disparo  Un disparo
+C 0x5B3D no hay
+C 0x5B40 las ocho explosiones de tanque
+L 0x5B47 choque_explosion  Un tanque que acaba de estallar todavia para los disparos
+C 0x5B4C el disparo desaparece
+C 0x5B4F 16 bytes por explosion
+C 0x5B56 0: es del jugador
+C 0x5B5A de un enemigo: contra los dos disparos del jugador
+C 0x5B6C se anulan los dos
+C 0x5B6E contra el jugador
+L 0x5B7B choque_enemigos  Del jugador: contra los seis enemigos
+L 0x5B82 choque_enemigo  Un enemigo
+C 0x5B87 le ha dado
+L 0x5B90 choque_base  Contra la base, sea de quien sea el disparo
+C 0x5B98 le ha dado
+C 0x5B9A contra las paredes
+C 0x5B9D el borde: desaparece sin mas
+C 0x5B9F aire: sigue
+C 0x5BA1 un ladrillo
+L 0x5BA6 choque_anula  Los dos disparos fuera
+L 0x5BAD choque_fuera  El disparo, fuera
+L 0x5BB0 choque_siguiente  El siguiente de los diez
+L 0x5BB9 choque_vuelta  Queda lejos para un `djnz`
+L 0x5BBC da_base  La base aguanta un disparo: con el primero cambia de color y con el segundo estalla
+C 0x5BBC 0xE021: ya le habian dado
+C 0x5BC3 el primero
+L 0x5BC8 da_base_fin  Destruida
+C 0x5BCA 0xE033
+L 0x5BCF da_enemigo  Un enemigo: el de clase 3 aguanta varios, y da 300 puntos por cada uno
+C 0x5BD2 la clase
+C 0x5BD9 0xE09F, lo que le queda
+C 0x5BDD el premio 4: 300 puntos
+C 0x5BE0 con los otros registros
+C 0x5BE6 no era el ultimo
+L 0x5BE8 da_enemigo_fin  Destruido
+C 0x5BEA su numero de orden
+C 0x5BF7 4 mas 4: destruido
+C 0x5BFD uno menos en pantalla
+C 0x5C04 uno menos por destruir
+C 0x5C0C fuera el icono de uno de los que quedaban
+C 0x5C0F 19 menos los que quedan: el orden del icono
+C 0x5C14 su fila de cuatro, por 32
+C 0x5C1B su columna
+C 0x5C22 en RAM y en la VRAM
+L 0x5C29 da_jugador  El jugador: 0xE019
+L 0x5C2E da_tanque  Fuera el tanque, y su explosion
+L 0x5C3C nace_explosion  Una explosion para el tanque DE alcanzado por el disparo HL (+1); si es un enemigo, sus puntos
+C 0x5C3F 0xE043: el rumbo del disparo
+C 0x5C43 0xE044: los cuadros que ha volado
+C 0x5C4B una de las ocho fichas de 0xE540
+L 0x5C50 explosion_ficha  Una ficha
+L 0x5C5B explosion_pone  La ficha: sitio en puntos, clase, sprite de los puntos y cuenta a cero
+C 0x5C5F 0xE045: la clase
+C 0x5C66 0xE046: su rumbo
+C 0x5C6B la Y, de medias casillas a puntos
+C 0x5C71 la X
+C 0x5C78 la clase
+C 0x5C7A los puntos
+C 0x5C7D la cuenta
+C 0x5C80 0: explosion de tanque
+L 0x5C85 premio  Los puntos del enemigo: por su clase, por si se le da de frente y por lo que ha volado el disparo. Y si toca, la mejora
+C 0x5C89 el jugador no da puntos
+C 0x5C8D la base tampoco
+C 0x5C8F ocho premios por clase
+C 0x5C94 de frente...
+C 0x5C9D ...es que el disparo va al contrario que el tanque
+C 0x5CA2 de lado o por detras
+L 0x5CA3 premio_lado  Cuatro premios mas alla
+C 0x5CA8 los cuadros que ha volado
+C 0x5CAB menos de 9
+C 0x5CB0 menos de 40
+C 0x5CB5 menos de 70
+L 0x5CBA premio_mejora  A ver si toca mejora
+C 0x5CC1 la mejor de esta ronda: ya tuvo la segunda, y no hay mas
+C 0x5CC8 lleva la segunda
+C 0x5CD0 A = que premio es: 8 mas en la clase 2 y 16 mas en la 3
+C 0x5CD1 lleva la primera
+C 0x5CD3 sin mejora: la clase 2 de frente, entre 9 y 39 cuadros...
+C 0x5CD7 ...o de lado o por detras, a menos de 9
+L 0x5CDB premio_mejora_2  Con mejora o sin ella: la clase 2 de frente y a menos de 9 cuadros
+L 0x5CDF premio_mejora_da  La mejora siguiente a la que lleva: 0xE020
+L 0x5CE8 premio_suma  El sprite de los puntos, a la ficha, y los puntos al marcador
+C 0x5CEB de sprite (0x30, 0x34...) a premio (1, 2...)
+L 0x5CF6 premio_nada  Sin puntos
+L 0x5CF8 toca_explosion  Acarreo si el disparo HL (+1) toca la explosion DE en sus primeros 32 cuadros
+C 0x5CFC su cuenta
+C 0x5D02 ya no para nada
+C 0x5D08 las dos en puntos
+L 0x5D12 toca_tanque  Acarreo si el disparo HL (+1) toca al tanque (C = 1) o disparo (C = 0) DE
+C 0x5D14 no esta
+C 0x5D15 estado 2: nadie lo pone
+L 0x5D25 toca  Acarreo si las dos coordenadas distan menos de 7 puntos; con C = 1, las de DE van en medias casillas
+C 0x5D25 la Y y la X
+L 0x5D27 toca_una  Una coordenada
+C 0x5D2C a puntos
+L 0x5D2E toca_resta  La diferencia, sin signo
+L 0x5D33 toca_limite  7 o mas: no se tocan
+L 0x5D3B toca_pared  Que hay en la punta del disparo: acarreo, el borde; cero, nada; si no, que casillas de las dos (bits 0 y 1)
+C 0x5D3E 0xE043: el rumbo
+C 0x5D46 la punta
+C 0x5D54 su casilla
+C 0x5D57 una fila mas arriba
+C 0x5D5B las dos casillas de ese rumbo
+L 0x5D6A mira_pareja  Las dos casillas de 0xE04E
+C 0x5D6F iguales...
+C 0x5D72 ...y son el borde
+L 0x5D78 mira_ladrillos  Cada una, de 1 a 9 si es ladrillo y 0 si no
+C 0x5D7C 0x38-0x40
+C 0x5D82 no es ladrillo
+L 0x5D83 mira_fila  Por 10
+C 0x5D8B la segunda
+L 0x5D92 mira_tabla  La tabla de 10 x 10
+C 0x5D9A dos bits por rumbo
+L 0x5DA1 mira_rumbo_ladrillo  Corre un bit por cada unidad del rumbo, que va de dos en dos
+L 0x5DA5 mira_resultado  Los dos bits
+L 0x5DA9 rompe  Una explosion de pared en 0xE5C0, con lo que quedara en cada casilla
+C 0x5DAA que casillas toca
+C 0x5DAB ocho fichas
+L 0x5DB0 rompe_ficha  Una ficha
+L 0x5DBB rompe_pone  Rumbo y sitio del disparo
+C 0x5DC7 el bit 0: la primera casilla
+C 0x5DD1 el bit 1: la segunda
+C 0x5DD8 +4 la primera (B) y +5 la segunda (A)
+C 0x5DDC la cuenta
+C 0x5DDE 0x10: explosion de pared
+L 0x5DE3 rompe_casilla  En que se queda el ladrillo A: sin acarreo, no se toca (0xFF); de un cuarto, nada
+C 0x5DE5 un cuarto de ladrillo
+C 0x5DEC 0 entero, 1-4 medio
+C 0x5DF2 ocho por cada dos rumbos
+L 0x5DFA rompe_todo  Desaparece
+L 0x5DFC rompe_nada  No se toca
+C 0x4028 el siguiente
+C 0x402C hasta el final
+C 0x4053 y el sonido, la suya
+C 0x4058 los tonos abiertos y el ruido cerrado
+C 0x4062 a donde salta
+C 0x4065 la direccion, detras del `jp`
+C 0x407F un paso del sonido
+C 0x4089 sin pausa
+C 0x408F en el titulo, a esperar otro cuadro
+C 0x4094 y a esperar
+C 0x4099 a la VRAM 0x2F00
+C 0x40AE cuadro impar
+C 0x40BE un paso de la partida
+C 0x40C1 y a esperar el cuadro siguiente
+C 0x40C7 la lista de sprites en RAM
+C 0x40CA fila 0xE0
+C 0x40D6 en dos bytes
+C 0x40E3 la pila de la corrutina
+C 0x40E6 y ya es la suya
+C 0x40EB HL = la pila de aqui
+C 0x40F1 HL = el fondo
+C 0x40F3 deja la suya
+C 0x40F6 y se lleva la otra
+C 0x40FA la pila del que llamo
+C 0x412A a la tabla de colores
+C 0x412D 15 bytes
+C 0x4142 768 casillas
+C 0x4152 no se ha disparado
+C 0x4160 otro byte
+C 0x4165 desde el caracter 0x28
+C 0x4168 12 bytes
+C 0x416F los caracteres 0xD8-0xFF
+C 0x417B 768 casillas
+C 0x4189 los dos bytes altos
+C 0x418C y los dos bajos
+C 0x41A4 0xE103
+C 0x41A9 0xE062
+C 0x41C2 empieza en 0x4248
+C 0x41D4 ninguna
+C 0x41DF un paso del arbitro
+C 0x41E6 solo se pinta
+C 0x41EC solo se pinta
+C 0x4207 no llega a seis
+C 0x420F los caracteres 0xB0-0xD7
+C 0x4212 los cinco colores
+C 0x421B aun no es un segundo
+C 0x421D los cuadros, a cero
+C 0x4224 ya no cuenta mas
+C 0x4230 de 0 a 24
+C 0x4232 entre ocho
+C 0x4238 los caracteres 0x88-0xAF
+C 0x4245 otro cuadro
+C 0x4255 la base sigue en pie
+C 0x4261 un tanque menos
+C 0x4265 resta decimal
+C 0x426B la reserva a pantalla
+C 0x427B resta decimal
+C 0x428A 0xE01A
+C 0x4290 la reserva, con uno menos
+C 0x4297 quedan enemigos
+C 0x429F y a mirar otra vez
+C 0x42AE a los caracteres 0xD8-0xFF
+C 0x42B3 el color de 0xD8-0xDF y siguientes
+C 0x42C0 a cero
+C 0x42C6 0xE099
+C 0x42CE el estado de cada enemigo
+C 0x42D6 destruido o sin salir: como esta
+C 0x42E5 los que hay en pantalla
+C 0x42F5 a jugar
+C 0x4301 0xE01A
+C 0x4304 dos segundos
+C 0x4312 0xE01A
+C 0x431A 0xE096
+C 0x4320 el rotulo
+C 0x4326 0xE910 y 0xE911
+C 0x432F 0xEA05
+C 0x4336 0xE000
+C 0x4340 0xF6C0, la copia en RAM de esos caracteres
+C 0x4349 a la VRAM 0x26C0
+C 0x435E la mitad que toca
+C 0x4366 entera: el dibujo de siempre
+C 0x436B le toca estar en blanco
+C 0x4371 lo que cambia entre casillas
+C 0x4377 no se pinta
+C 0x437C 2x2
+C 0x438A cinco casillas
+C 0x438D el rotulo
+C 0x4393 un cuadro
+C 0x439F 0xEA0A
+C 0x43A5 los parpadeos siguen
+C 0x43A8 un cuadro
+C 0x43B3 la primera
+C 0x43B5 el dibujo de la segunda
+C 0x43C5 0xEA0A
+C 0x43CB los parpadeos siguen
+C 0x43CE un cuadro
+C 0x43D7 0xE099
+C 0x43E3 32 bytes por ficha
+C 0x43E5 el primero
+C 0x4406 nueve bytes
+C 0x4411 otros nueve
+C 0x441F el primero, y de ahi los demas
+C 0x4427 el mapa de RAM
+C 0x442F el panel no se toca
+C 0x4434 se queda
+C 0x4437 fuera
+C 0x443B una casilla menos
+C 0x443F quedan
+C 0x4445 los rotulos de la cola
+C 0x444F los que aguanta, uno mas
+C 0x4452 menos de seis
+C 0x4459 el numero que se ve
+C 0x445F en BCD
+C 0x4464 fila 21, columna 27
+C 0x4467 dos cifras
+C 0x4479 desde 0xE016
+C 0x4483 la espera menos cinco
+C 0x448F 0xE04C
+C 0x449C el mapa de RAM
+C 0x44A4 columna 25 o mas
+C 0x44B3 a cero
+C 0x44B8 la siguiente
+C 0x44BC quedan
+C 0x44BF la lista de textos
+C 0x44C5 las tiras del logotipo
+C 0x44D2 el alto
+C 0x44D8 0: nada
+C 0x44DD a la VRAM
+C 0x44E1 la casilla siguiente
+C 0x44EA el byte
+C 0x44EB los cuatro bits altos...
+C 0x44EC ...pasan...
+C 0x44ED ...a...
+C 0x44EE ...los bajos
+C 0x44EF y a pintarlo
+C 0x44F4 0xE001, el record
+C 0x44FD 0xE005, los puntos
+C 0x450E en RAM
+C 0x4518 otro texto
+C 0x451D la primera es la 0
+C 0x4524 su puntero
+C 0x4527 DE = el mapa
+C 0x452C sin mapa
+C 0x4536 ocho bits
+C 0x453B un 0: nada
+C 0x453F en RAM y en la VRAM
+C 0x4549 quedan bytes de la fila
+C 0x4555 los pasos del muro
+C 0x455C el caracter
+C 0x4563 la casilla
+C 0x456A otra
+C 0x4576 cuatro colores
+C 0x4580 el de 0x38-0x3F
+C 0x4585 el de 0x40-0x47
+C 0x458C desde 0xE064
+C 0x4598 los veinte, desde 0xE064
+C 0x459E el byte de las clases
+C 0x45A5 y a la clase
+C 0x45B1 la ronda
+C 0x45B7 de la 1 a la 16
+C 0x45BB de 8 a 15
+C 0x45C2 su sitio en la tabla
+C 0x45CF cuatro tablas
+C 0x45D5 dos tablas
+C 0x45DD los cuatro bytes
+C 0x45FE tramo 0
+C 0x4603 tramo 1
+C 0x4608 tramo 2
+C 0x460C el valor de ese tramo
+C 0x4612 a su sitio
+C 0x4618 la tabla que sigue
+C 0x461E su valor
+C 0x462E tramo 0
+C 0x4633 tramo 1
+C 0x4638 tramo 2
+C 0x463C el valor
+C 0x4640 0xE10E
+C 0x4648 a los 20
+C 0x464C a los 40
+C 0x464E a los 60
+C 0x4654 tres menos que la espera
+C 0x4660 cuatro colores
+C 0x466D cuatro mas
+C 0x4681 23 casillas por linea
+C 0x468E el mismo caracter
+C 0x4696 la casilla siguiente
+C 0x4A04 la hay
+C 0x4A0B 0xE09A
+C 0x4A0E el jugador
+C 0x4A13 0xE09A
+C 0x4A1F un cuadro mas de espera
+C 0x4A30 el maximo de ahora
+C 0x4A34 no caben mas
+C 0x4A35 azar
+C 0x4A3C los dos ordenes
+C 0x4A44 su entrada
+C 0x4A49 su casilla
+C 0x4A50 a 0xE04E
+C 0x4A58 cabe
+C 0x4A5B C = que entrada es
+C 0x4A61 la primera ficha
+C 0x4A66 libre
+C 0x4A77 las dos plantillas
+C 0x4A81 ocho bytes
+C 0x4A88 los estados
+C 0x4A8E este
+C 0x4A90 el siguiente
+C 0x4A95 0x15 - B
+C 0x4A9A 4 mas: en pantalla
+C 0x4AAD a la ficha
+C 0x4AB5 los cuatro dibujos
+C 0x4ABE los caracteres van seguidos
+C 0x4AC0 a pantalla
+C 0x4AD0 uno mas
+C 0x4AD2 contra el tope
+C 0x4ADF las vecinas leidas
+C 0x4AF1 para el cuadro que viene
+C 0x4AFA ya puede repetir
+C 0x4B02 0xE01D: listo para otro
+C 0x4B09 suelto: nada
+C 0x4B0A el jugador
+C 0x4B13 su estado
+C 0x4B15 libre
+C 0x4B1B solo hay uno sin mejora
+C 0x4B27 0xE01D: acaba de disparar
+C 0x4B2C fuego
+C 0x4B36 los otros 26 cuadros, nada
+C 0x4B3D su desplazamiento
+C 0x4B43 su estado
+C 0x4B4A azar
+C 0x4B53 con la base: la punteria tal cual
+C 0x4B57 no se pasa
+C 0x4B60 no es de la clase 3
+C 0x4B62 0xE0
+C 0x4B67 esta vez no
+C 0x4B73 un cuadro mas
+C 0x4B7A aun no
+C 0x4B83 un turno bueno
+C 0x4B96 0xE01E
+C 0x4B9B no esta
+C 0x4BA1 clase 3
+C 0x4BA6 ya se encarga 0x4B2F
+C 0x4BAA no queda ficha
+C 0x4BAB fuego
+C 0x4BB6 contra el jugador
+C 0x4BBB alineado con el
+C 0x4BC6 la misma fila
+C 0x4BD4 los de los enemigos
+C 0x4BD9 libre
+C 0x4BE9 un enemigo: sin sonido
+C 0x4BF3 cinco bytes
+C 0x4BFD por 4
+C 0x4C07 dos bytes por rumbo
+C 0x4C0D en puntos
+C 0x4C13 en puntos
+C 0x4C1A a la ficha, +5
+C 0x4C1C y +6
+C 0x4C5E una diagonal: el de antes sigue valiendo
+C 0x4C69 nadie
+C 0x4C6C dos
+C 0x4C78 un enemigo
+C 0x4C80 quieto
+C 0x4C83 no es diagonal
+C 0x4C8D quieto
+C 0x4C95 su bit
+C 0x4CA0 pared
+C 0x4CA5 pared
+C 0x4CAD arriba o abajo
+C 0x4CB8 su sitio en la tabla
+C 0x4CBF lo que hay
+C 0x4CC9 lo que hay
+C 0x4CD0 sigue como iba
+C 0x4CD4 la otra
+C 0x4CDF si: atras
+C 0x4CEA una menos
+C 0x4CEB ya no puede
+C 0x4CF2 a la ficha
+C 0x4CF8 otra vez
+C 0x4CFE la fila
+C 0x4D03 a medias
+C 0x4D09 a medias
+C 0x4D16 no esta
+C 0x4D1D no esta arriba
+C 0x4D1F azar
+C 0x4D24 las otras siete
+C 0x4D28 el orden, a 0xE042
+C 0x4D30 azar
+C 0x4D38 al azar
+C 0x4D40 a por la base
+C 0x4D44 las impares, a por la base
+C 0x4D52 la columna de la base
+C 0x4D6C 0xE042
+C 0x4D72 dos bits
+C 0x4D75 este, no
+C 0x4D83 dos bits fuera
+C 0x4D87 cuatro veces
+C 0x4D8C sin apartado
+C 0x4D91 por ahi
+C 0x4D95 azar
+C 0x4D99 seguir recto
+C 0x4DA2 su bit
+C 0x4DAE la tabla de ordenes
+C 0x4DBC 0xE040
+C 0x4DBF uno mas
+C 0x4DCD el mismo rumbo
+C 0x4DD3 de lado
+C 0x4DDB 0xE041
+C 0x4DE2 a medias
+C 0x4DE7 a medias
+C 0x4DED dos bytes por rumbo
+C 0x4DF1 media casilla
+C 0x4DF7 media casilla
+C 0x4E02 el byte alto
+C 0x4E0A el rumbo del paso
+C 0x4E17 el segundo paso
+C 0x4E1D a andar
+C 0x4E28 en su fila
+C 0x4E2C no baja
+C 0x4E33 en su columna
+C 0x4E35 0 es la derecha
+C 0x4E3E lo que se corre
+C 0x4E47 la lista de vecinas
+C 0x4E4A a 0xE04E
+C 0x4E54 la pareja
+C 0x4E57 las dos libres
+C 0x4E67 a medias
+C 0x4E6C a medias
+C 0x4E70 bits 0 y 2
+C 0x4E74 bits 1 y 3
+C 0x4E7B positivo
+C 0x4E82 lo mismo con las filas
+C 0x4E84 positivo
+C 0x4E86 el valor absoluto
+C 0x4E8A cual es mayor
+C 0x4E97 0xE042
+C 0x4E9B la lista de 0xE04E
+C 0x4EA2 la casilla
+C 0x4EC2 a E
+C 0x4EC8 a E
+C 0x4EB0 lo mismo con la X
+C 0x4ECB 0xEC00
+C 0x4F07 nada
+C 0x4F0F solo el tanque
+C 0x4F14 solo el tanque
+C 0x4F1E nadie
+C 0x4F26 media casilla
+C 0x4F2B media casilla
+C 0x4F30 su clase
+C 0x4F36 el dibujo del rumbo
+C 0x4F37 2x2
+C 0x4F3A a pantalla
+C 0x4F44 no hay rastro
+C 0x4F4C la casilla
+C 0x4F5C los pasos
+C 0x4F61 los pasos
+C 0x4F68 su clase
+C 0x4F71 el dibujo del rumbo
+C 0x4F7E a pantalla
+C 0x4F8A a medias
+C 0x4F8D A = 1: columnas
+C 0x4F9A cuatro pasos por caso
+C 0x4FAD el jugador
+C 0x4FB2 el jugador
+C 0x4FBB el turno
+C 0x4FBF su ficha
+C 0x4FC4 el primero
+C 0x4FDB de un enemigo
+C 0x4FE2 ninguna
+C 0x4FF0 dos bytes por rumbo
+C 0x4FF9 a la ficha
+C 0x4FFF a la ficha
+C 0x5006 +5
+C 0x5008 +6
+C 0x5055 a 0xF000
+C 0x505B copiados
+C 0x505F las letras
+C 0x5062 desde el caracter 0x14
+C 0x506B desde el 0x68
+C 0x5073 a la VRAM
+C 0x5078 las letras
+C 0x507B desde el caracter 0x28
+C 0x5084 a 0xF2A0
+C 0x508D a 0xF300
+C 0x5096 a 0xF440
+C 0x509F a 0xF580
+C 0x50A8 a 0xF6C0
+C 0x50B1 a 0xF800
+C 0x50B4 24 caracteres
+C 0x50BF 2048 bytes
+C 0x50C9 de 0xE710
+C 0x50D5 la mitad de arriba
+C 0x50D8 el resultado, en 0xF8C0
+C 0x50F1 dos veces
+C 0x50FC el resultado
+C 0x510A el que entra
+C 0x510B el que sale
+C 0x510F por la derecha
+C 0x5117 la fila siguiente
+C 0x511E la cuenta y la lista, a salvo
+C 0x5120 una letra
+C 0x5125 la siguiente
+C 0x5126 hasta acabar
+C 0x512B un hueco
+C 0x5136 su dibujo
+C 0x5137 ocho bytes
+C 0x513D ocho bytes
+C 0x5144 los giros de 16x16
+C 0x514D los giros de 24x16
+C 0x515D HL = el original
+C 0x5162 otro caracter
+C 0x5166 acabado
+C 0x516A hacia delante
+C 0x5172 HL - 8
+C 0x517C a girar
+C 0x5185 ocho bytes mas alla
+C 0x518D otra vez los tres giros
+C 0x5199 el principio del girado
+C 0x519A un bit
+C 0x519B a la fila
+C 0x519D la fila siguiente
+C 0x519E ocho bits
+C 0x51A1 otra fila del original
+C 0x51A3 ocho filas
+C 0x5252 a 0xF000
+C 0x525B a 0xF020
+C 0x5264 a 0xF040
+C 0x526D a 0xF060
+C 0x5276 a 0xF0E0
+C 0x5285 tal cual
+C 0x528C a 0xF180
+C 0x5295 a la VRAM 0x1800
+C 0x52A9 lo que toca copiar
+C 0x52B2 a su sitio
+C 0x52B8 A = 0x60: el ultimo bloque de 32 de los cuatro
+C 0x5648 el mando 1
+C 0x564D R14
+C 0x5650 0xE200
+C 0x5658 el mando 2
+C 0x565D R14
+C 0x5661 los dos juntos
+C 0x5664 SNSMAT
+C 0x5667 0xE201
+C 0x566C SNSMAT
+C 0x566F 0xE202
+C 0x567D a su sitio
+C 0x567F a su sitio
+C 0x5683 cuatro bits
+C 0x5688 la tabla
+C 0x5693 la fila 8
+C 0x569A la fila 5
+C 0x569F los mandos
+C 0x56A9 dos botones
+C 0x56AB 0xE013
+C 0x56B0 SNSMAT
+C 0x56BC guardada
+C 0x56C1 no acaba de apretarlo
+C 0x56E3 salio un 1
+C 0x56E5 bit 5 a 0: suma
+C 0x56ED 0xE014
+C 0x56F7 no caben mas
+C 0x56FE la Y
+C 0x5700 la X
+C 0x5702 el dibujo
+C 0x5704 el color
+C 0x5708 par o impar
+C 0x570A al derecho
+C 0x5715 uno menos
+C 0x5736 0xE00A
+C 0x5746 con el acarreo de antes
+C 0x5748 al marcador
+C 0x5762 no han cambiado
+C 0x5770 fuera el digito de los diez millones
+C 0x577C los puntos
+C 0x5780 lo mismo
+C 0x578E a pantalla
+C 0x5796 a pantalla
+C 0x579E no es un 0
+C 0x57A0 uno menos que quitar
+C 0x57A7 la columna 23
+C 0x57AD en RAM y en la VRAM
+C 0x57B5 en RAM y en la VRAM
+C 0x57BA los puntos
+C 0x57BD el record
+C 0x57C3 byte contra byte
+C 0x57DF ya no hay mas
+C 0x57E7 no llega
+C 0x57F2 ya son 255
+C 0x57F4 0xE00B
+C 0x57FB en decimal
+C 0x57FD menos de un millon
+C 0x5806 0xE04D
+C 0x580C suma decimal
+C 0x5817 0xE04D
+C 0x581B los sitios
+C 0x5820 no caben
+C 0x582E cuatro caracteres
+C 0x5836 su sitio
+C 0x5841 2x2
+C 0x5852 su sitio
+C 0x585D 2x2
+C 0x5860 en blanco
+C 0x5871 a los caracteres 0x58-0x5D
+C 0x587D 2 de ancho y 3 de alto
+C 0x5880 desde el caracter 0x58
+C 0x5886 fila 17, columna 27
+C 0x589D a pantalla
+C 0x58B0 WRTPSG
+C 0x58C3 tres canales
+C 0x58C6 WRTPSG
+C 0x58D2 el primer byte, y de ahi los demas
+C 0x58DF a 0xEA60
+C 0x58EE al acarreo
+C 0x58F0 y a A
+C 0x58F6 hay ruido
+C 0x5907 20
+C 0x5909 R6
+C 0x590B WRTPSG
+C 0x5911 R7
+C 0x5913 WRTPSG
+C 0x5919 0xEA6A: por donde va la tabla
+C 0x5926 cuatro bytes
+C 0x5945 la bandera siguiente
+C 0x594D y a esperar otro cuadro
+C 0x5961 ya sonaba
+C 0x596B a la ficha
+C 0x5971 la ficha
+C 0x597A su canal
+C 0x5980 el byte alto
+C 0x5984 +1
+C 0x598A ya no baja mas
+C 0x5992 +2, el volumen
+C 0x59A0 0xEA00 + n, a cero
+C 0x59A5 0xEA20 + n, a cero
+C 0x59AF 0xE911
+C 0x59B3 la ficha
+C 0x59BF se acabo
+C 0x59C5 de 0 a 15
+C 0x59D1 la ficha
+C 0x59DC octava 0
+C 0x59E0 entre dos
+C 0x59E3 los dos bytes
+C 0x59EE la cambia
+C 0x59F9 los cuadros
+C 0x59FE no: suena
+C 0x5B36 el primero
+C 0x5B42 la primera
+C 0x5B48 lo toca
+C 0x5B58 es del jugador
+C 0x5B5F el primero
+C 0x5B64 el segundo
+C 0x5B69 lo toca
+C 0x5B71 0xE300
+C 0x5B76 muerto
+C 0x5B7D el primero
+C 0x5B83 lo toca
+C 0x5B89 32 bytes por ficha
+C 0x5B90 0xE320
+C 0x5B95 la toca
+C 0x5BB2 32 bytes por ficha
+C 0x5BC0 el segundo: se acabo
+C 0x5BC6 y el disparo, fuera
+C 0x5BCD a estallar
+C 0x5BD4 clase 1 o 2: con uno basta
+C 0x5BE1 al marcador
+C 0x5BEC su ficha, +9
+C 0x5BF1 los estados
+C 0x5C01 0xE018
+C 0x5C08 0xE04C
+C 0x5C1E su casilla
+C 0x5C27 a estallar
+C 0x5C31 el tanque, fuera
+C 0x5C36 la explosion
+C 0x5C39 y el disparo, fuera
+C 0x5C52 libre
+C 0x5C54 16 bytes por ficha
+C 0x5C96 el rumbo del disparo
+C 0x5C99 el del tanque
+C 0x5CA0 de frente
+C 0x5CAD premio 0 de los cuatro
+C 0x5CB2 el 1
+C 0x5CB7 el 2
+C 0x5CBB la tabla de premios
+C 0x5CC6 no hay mas
+C 0x5CCD no hay mas
+C 0x5CD5 mejora
+C 0x5CD9 mejora
+C 0x5CDD no toca
+C 0x5CE3 la siguiente
+C 0x5CF2 al marcador
+C 0x5CFE su ficha, +6
+C 0x5D0C a comparar
+C 0x5D17 no cuenta
+C 0x5D1F a comparar
+C 0x5D2F positiva
+C 0x5D31 sin signo
+C 0x5D35 lejos
+C 0x5D38 la otra coordenada
+C 0x5D49 dos bytes por rumbo
+C 0x5D4D la Y de la punta
+C 0x5D51 la X
+C 0x5D5C las casillas por rumbo
+C 0x5D62 a 0xE04E
+C 0x5D6A las dos leidas
+C 0x5D70 distintas
+C 0x5D74 no son el borde
+C 0x5D7E del 1 al 9
+C 0x5D85 por 4
+C 0x5D87 por 5, y ya iba por 2
+C 0x5D8D del 1 al 9
+C 0x5D96 su casilla de la tabla
+C 0x5D9E el 0 no corre nada
+C 0x5DA1 un bit
+C 0x5DB2 libre
+C 0x5DB4 16 bytes por ficha
+C 0x5DC0 rumbo, Y y X
+C 0x5DC9 lo que habia
+C 0x5DCC en que queda
+C 0x5DD2 lo que habia
+C 0x5DD5 en que queda
+C 0x5DE3 esta no
+C 0x5DE7 un cuarto: fuera
+C 0x5DE9 los restos
+C 0x5DF5 rumbo y ladrillo
+C 0x5EB5 la primera ficha
+C 0x5EBA un cuadro
+C 0x5EBF 16 bytes por ficha
+C 0x5EE1 la tabla de pasos
+C 0x5EE8 DE = la rutina
+C 0x5EF7 su casilla
+C 0x5F06 el paso siguiente
+C 0x5F10 sprite 0x0C, color 6
+C 0x5F15 sprite 0x1C, color 9
+C 0x5F1A sprite 0x0C, color 6
+C 0x5F1F los cuatro sitios
+C 0x5F2A a la lista de sprites
+C 0x5F41 el sprite de los puntos
+C 0x5F47 su casilla
+C 0x5F4B 2x2
+C 0x5F5D base y clase 3: nada
+C 0x5F69 sprite 0, color 6
+C 0x5F6F sprite 4, color 10
+C 0x5F75 sprite 8, color 9
+C 0x5F7E la ficha, libre
+C 0x5F81 el rumbo
+C 0x5F9B la primera casilla
+C 0x5FAC la segunda
+C 0x5FB4 en RAM

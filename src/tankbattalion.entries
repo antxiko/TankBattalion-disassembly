@@ -1,0 +1,27 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+
+# El arranque: la cabecera da INIT en 0x4020.
+0x4020   # INIT
+
+# La interrupcion: el arranque pone "jp 0x4070" en H.KEYI (0x405E-0x4066).
+0x4070   # interrupcion
+
+# Tres corrutinas con pila propia: 0x40CF guarda la pila del que llama en el fondo de la nueva (DE), mete BC como
+# direccion de entrada y salta alli con `ret`.
+0x4110   # corrutina de la pila 0xE840 (0x4045)
+0x58A6   # corrutina de la pila 0xE880 (0x404E)
+0x4248   # corrutina de la pila 0xE800 (0x41BF): lo que pasa al morir, al acabar la ronda y en el GAME OVER
+
+# Las explosiones: 0x5EC7 salta con `jp (hl)` (0x5EEE) por la tabla de 12 punteros de 0x5FBC, con el paso
+# (contador / 8) y la clase (+7: 0 tanque, 0x10 pared). Los 8 primeros son del tanque y los 4 ultimos de la pared.
+0x5EEF   # tanque, paso 0
+0x5F10   # tanque, paso 1
+0x5F15   # tanque, paso 2
+0x5F1A   # tanque, paso 3
+0x5F37   # tanque, paso 4
+0x5F56   # tanque, pasos 5 y 6
+0x5F63   # tanque, paso 7
+0x5F69   # pared, paso 0
+0x5F6F   # pared, paso 1
+0x5F75   # pared, paso 2
+0x5F7B   # pared, paso 3
