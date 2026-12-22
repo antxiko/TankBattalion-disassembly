@@ -94,7 +94,7 @@ imagenes:
 	$(PYIMG) tools/imagenes.py docs/imagenes
 
 gif:
-	$(PYIMG) tools/imagenes.py docs/imagenes gif
+	$(PYIMG) tools/escenas.py docs/imagenes
 
 musica:
 	$(PYIMG) tools/sonidos.py docs/audio

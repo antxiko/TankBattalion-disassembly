@@ -24,8 +24,8 @@ destruyan el águila.
 
 La GIF es una partida de verdad: el cartucho corre en nuestro Z80 y `tools/guion.py` la juega con las reglas del
 listado. Lee en la RAM los tanques (0xE300 y 0xE340) y los disparos (0xE440), y busca el camino a un sitio
-desde el que tenga un enemigo en línea sin cruzarse con ningún disparo. Son los primeros 1.800 cuadros de la ronda
-1: nueve tanques destruidos, ninguno perdido y la primera mejora.
+desde el que tenga un enemigo en línea sin cruzarse con ningún disparo. Es la ronda
+1 entera, los 20 tanques, sin tocar nada: pierde un tanque, gana la primera mejora y acaba empezando la ronda 2.
 
 ## Los tres tanques enemigos
 
@@ -39,6 +39,17 @@ En todas las rondas salen los mismos y en el mismo orden (0x4704):
 
 Los tres andan igual de rápido: media casilla cada ocho cuadros. El jugador va al doble (`turno`, 0x4FA6) y su
 disparo avanza 2 puntos por cuadro.
+
+![La clase 3 en la ronda 10](../imagenes/clase3.gif)
+
+El de clase 3 en la ronda 10, donde aguanta seis disparos y cambia de color con cada uno. Para verlo solo a él, los
+otros 19 se han dado por destruidos en la RAM antes de empezar.
+
+[![Los colores que cambian](../imagenes/colores.png)](../imagenes/colores_1x1.png)
+![La clase 2 parpadeando](../imagenes/clase2.gif)
+
+Arriba, los cuatro colores de la clase 2, que cambian cada ocho cuadros; abajo, los de la clase 3, de seis disparos
+por aguantar a uno.
 
 ## Los puntos
 
@@ -70,10 +81,20 @@ Mientras el tanque se transforma, dos segundos, todo se para, y los disparos ene
 (`mejora`, 0x439A). La mejora pasa de una ronda a otra y se pierde con el tanque. Quien llega a la segunda y pierde
 el tanque no puede ganar otra hasta la ronda siguiente (0xE022).
 
+![Las dos mejoras](../imagenes/mejoras.gif)
+
+Las dos mejoras seguidas. Aquí no se han ganado: se han pedido en la RAM (0xE020), a los 2 y a los 8 segundos, para
+ver las dos transformaciones y el disparo rápido.
+
 ## El águila
 
 Aguanta un disparo por ronda: con el primero cambia de color y con el segundo estalla y se acaba la partida, queden
 los tanques que queden (`da_base`, 0x5BBC). Los disparos propios también cuentan.
+
+![El águila destruida y el GAME OVER](../imagenes/aguila.gif)
+
+Aquí el jugador la destruye él mismo: dos disparos para el ladrillo que la tapa, uno que le cambia el color y otro que
+la hace estallar. Detrás van el GAME OVER y la vuelta al título.
 
 ## Vidas
 
@@ -82,6 +103,11 @@ los 70.000 y luego cada 70.000, hasta los 980.000 (`mira_vida_extra`, 0x57D8).
 
 Al perder un tanque la ronda sigue: las paredes se quedan rotas, los enemigos destruidos no vuelven y los que había
 en pantalla se ponen otra vez a la cola (`otra_vez`, 0x42A2).
+
+[![Los tanques de reserva](../imagenes/reserva.png)](../imagenes/reserva_1x1.png)
+
+El panel enseña los de reserva, sin contar el que juega: hasta seis iconos; con siete o más, uno solo y el número
+(`pinta_reserva`, 0x5817).
 
 ## Las rondas
 

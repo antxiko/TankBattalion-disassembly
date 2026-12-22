@@ -67,6 +67,16 @@ class Vram(unittest.TestCase):
                     e[0x2C18 + 32 * f:0x2C20 + 32 * f] = v[0x2C18 + 32 * f:0x2C20 + 32 * f]
             self.compara(v, e, ((0x2000, 0x22C0), (0x2300, 0x2800), (0x2C00, 0x2F00)), r)
 
+    def test_la_reserva(self):
+        for tanques in (1, 2, 3, 7, 8, 9, 13):
+            g = Cartucho()
+            g.llama(0x5076, sp=0xFF00)          # con la pila del juego: la de 0xF380 cae en su bufer
+            v = bytearray(g.vdp.vram)
+            g.mem[0xE04D], g.mem[0xE061] = tanques, int(str(tanques - 1), 16)
+            g.llama(0x5817, sp=0xFF00)
+            F.pinta_reserva(v, tanques)
+            self.compara(v, g.vdp.vram, ((0x2000, 0x2800), (0x2C00, 0x2F00)), tanques)
+
     def test_los_tanques_de_las_mejoras(self):
         for a in (0x55C4, 0x5604):
             g = Cartucho()

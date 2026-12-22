@@ -304,6 +304,24 @@ def pinta_jugador(v, rom=None):
     _forma(v, 0xEE48, 0xD8 + 4, 1, 0x498C, rom or Rom())
 
 
+def pinta_reserva(v, tanques, rom=None):
+    """0x5817: la reserva (los tanques sin contar el que juega): hasta seis iconos; con siete o mas, uno alto, "=" y el
+    numero. El icono son los caracteres 0x58-0x5D, del tanque del jugador sin mejora mirando arriba."""
+    rom = rom or Rom()
+    t, n = tanque(0x5624, rom), tanques - 1
+    if n < 7:
+        if n:
+            v[0x22C0:0x22E0] = t[8 * 4:8 * 8]
+        for k in range(6):
+            d = 0xEDF9 + rom.u8(0x58A0 + k)
+            _forma(v, d, 0x58 if k < n else 0, 1 if k < n else 0, 0x498C, rom)
+        return
+    v[0x22C0:0x22F0] = t[8 * 22:8 * 28]
+    _forma(v, 0xEE19, 0x58, 1, 0x4996, rom)
+    v[0x2E3B] = 0x1F
+    _pinta_bcd(v, 0xEE3C, _digitos(n % 100, 2), 1)
+
+
 def regs(rom=None):
     r = bytearray((rom or Rom()).m(0x40FC, 8))
     r[1] = 0xE2

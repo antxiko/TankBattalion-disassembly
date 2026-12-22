@@ -9,7 +9,7 @@ The cartridge image is not distributed. With yours in the root as `tankbattalion
     make              # tracing, listing, byte-for-byte reassembly and checks
     make test         # the tests
     make imagenes     # the pictures of the site (needs PIL)
-    make gif          # the game played (needs PIL)
+    make gif          # the GIFs played (needs PIL)
     make musica       # the MP3s (needs lameenc)
     make web          # the pages, with Jekyll
 
@@ -105,5 +105,5 @@ and steps back (`esquina_vuelve`, 0x4CE7). It feels as if the tank slid into the
 - `tools/cartucho_run.py` runs the cartridge on a Z80 written in Python, with the VDP in `tools/vdp.py`.
 - `tools/formatos.py` reads the maps, the graphics, the difficulty, the points, the texts and the sounds from the ROM
   without running it; `tests/test_formatos.py` compares it with the running cartridge.
-- `tools/guion.py` plays the GIF with the rules in the listing; `tools/imagenes.py` and `tools/sonidos.py` make the
+- `tools/guion.py` plays with the rules in the listing and `tools/escenas.py` records the GIFs; `tools/imagenes.py` and `tools/sonidos.py` make the
   pictures and the MP3s.

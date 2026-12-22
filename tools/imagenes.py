@@ -9,9 +9,14 @@ tests/test_formatos.py) y pintadas con la paleta de tools/vdp.py.
     sprites.png            chispas, estallidos (cuatro sprites juntos), disparo y letreros de puntos (x3; _1x1)
     ladrillos.png          los nueve ladrillos y la base entera, de otro color y rota (x4; _1x1)
     caracteres.png, caracteres_titulo.png   los 256 caracteres con sus colores (x2; _1x1)
-    partida.gif            la ronda 1 jugada por tools/guion.py (con `gif`)
+    colores.png            los colores que cambian: los cuatro de la clase 2 (y de la transformacion) y los seis de la
+                           clase 3 (x3; _1x1)
+    reserva.png            el icono de los tanques de reserva: con dos y con doce (x3; _1x1)
+    clase2.gif             el parpadeo de la clase 2, ocho cuadros por color
 
-Uso: imagenes.py <carpeta> [gif]
+Las GIF jugadas las hace tools/escenas.py.
+
+Uso: imagenes.py <carpeta>
 """
 import os
 import sys
@@ -59,6 +64,7 @@ def ronda(n):
     v = F.vram_ronda(n)
     F.pinta_base(v)
     F.pinta_jugador(v)
+    F.pinta_reserva(v, 3)
     return pantalla(v)
 
 
@@ -86,6 +92,45 @@ def tanques(sal):
                 caracter(px, t[8 * (4 * r + k):8 * (4 * r + k) + 8], color,
                          4 + 20 * r + 8 * (k & 1), 4 + 20 * f + 8 * (k >> 1))
     guarda_doble(im, sal, "tanques", 3)
+
+
+def pon_tanque(px, a, rumbo, color, x, y):
+    t = F.tanque(a)
+    for k in range(4):
+        n = 8 * (4 * rumbo + k)
+        caracter(px, t[n:n + 8], color, x + 8 * (k & 1), y + 8 * (k >> 1))
+
+
+def color_clase_3(aguanta):
+    """0x4200: 7 mas lo que aguanta, y el 13 se cambia por el 5."""
+    c = aguanta + 7
+    return (5 if c == 13 else c) << 4
+
+
+def colores(sal):
+    im = lienzo(6 * 20 + 4, 44)
+    px = im.load()
+    for k, c in enumerate(F.Rom().m(0x49FA, 4)):
+        pon_tanque(px, 0x55A4, 1, c, 4 + 20 * k, 4)
+    for k in range(6):
+        pon_tanque(px, 0x55E4, 1, color_clase_3(6 - k), 4 + 20 * k, 24)
+    guarda_doble(im, sal, "colores", 3)
+    from PIL import Image
+    gif = vdp.Gif()
+    for c in F.Rom().m(0x49FA, 4):
+        im = lienzo(20, 20)
+        pon_tanque(im.load(), 0x55A4, 3, c, 2, 2)
+        gif.pon(im.resize((80, 80), Image.NEAREST), 8)
+    gif.guarda(os.path.join(sal, "clase2.gif"))
+
+
+def reserva(sal):
+    im = lienzo(140, 40)
+    for k, n in enumerate((3, 13)):
+        v = F.vram_ronda(1)
+        F.pinta_reserva(v, n)
+        im.paste(pantalla(v).crop((196, 116, 256, 156)), (70 * k, 0))
+    guarda_doble(im, sal, "reserva", 3)
 
 
 def estallido(px, s, base, color, x, y):
@@ -137,7 +182,7 @@ def tabla(v, sal, nombre):
     guarda_doble(im, sal, nombre, 2)
 
 
-RONDAS = (1, 2, 3, 4, 5, 6, 8)
+RONDAS = range(1, 17)
 
 
 def main(sal):
@@ -149,6 +194,8 @@ def main(sal):
     tanques(sal)
     sprites(sal)
     ladrillos(sal)
+    colores(sal)
+    reserva(sal)
     v = F.vram_ronda(1)
     v[0x2F91:0x2F96] = bytes([0x50]) * 5              # lo que ponen 0x423B y 0x4212 en cada cuadro
     v[0x2F96:0x2F9B] = bytes([0x80]) * 5
@@ -156,40 +203,5 @@ def main(sal):
     tabla(F.vram_titulo(), sal, "caracteres_titulo")
 
 
-def partida_gif(sal, cuadros=1800):
-    """La ronda 1 desde que acaba su musica, jugada por tools/guion.py; una imagen cada dos cuadros."""
-    from cartucho_run import Cartucho, pulsa
-    import guion
-    g = Cartucho()
-    g.arranca()
-    while not g.vdp.vram[0x2C26]:                     # el titulo, pintado (0x4148)
-        g.un_cuadro()
-    g.cuadros(5)
-    pulsa(g, ["espacio"])
-    while not g.mem[0xE097]:                          # la partida en marcha (0x41CD)
-        g.un_cuadro()
-    pulsa(g, [])
-    while g.mem[0xEA00]:                              # la musica de la salida (0x41E2)
-        g.un_cuadro()
-    gif = vdp.Gif()
-    piloto = guion.Guion()
-    for c in range(cuadros):
-        pulsa(g, piloto.teclas(g.mem))
-        g.un_cuadro()
-        if c % 2:
-            gif.pon(vdp.imagen(bytes(g.vdp.vram), bytes(g.vdp.regs), escala=1), 2)
-        if g.mem[0xE019] or g.mem[0xE033]:
-            print("cuadro", c, "le han dado" if g.mem[0xE019] else "base destruida")
-            g.cuadros(1)
-            if g.mem[0xE033]:
-                break
-    gif.guarda(os.path.join(sal, "partida.gif"))
-    print("partida.gif", c + 1, "cuadros; por destruir", g.mem[0xE04C], "tanques", g.mem[0xE04D],
-          "puntos", bytes(g.mem[0xE005:0xE009]).hex(), "mejora", g.mem[0xE099], "base tocada", g.mem[0xE021])
-
-
 if __name__ == "__main__":
-    if len(sys.argv) > 2 and sys.argv[2] == "gif":
-        partida_gif(sys.argv[1])
-    else:
-        main(sys.argv[1] if len(sys.argv) > 1 else "docs/imagenes")
+    main(sys.argv[1] if len(sys.argv) > 1 else "docs/imagenes")

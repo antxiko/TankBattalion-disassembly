@@ -9,7 +9,7 @@ La imagen del cartucho no se distribuye. Con la tuya en la raíz como `tankbatta
     make              # trazado, listado, reensamblado byte a byte y comprobaciones
     make test         # los tests
     make imagenes     # las imágenes de la web (necesita PIL)
-    make gif          # la partida jugada (necesita PIL)
+    make gif          # las GIF jugadas (necesita PIL)
     make musica       # los MP3 (necesita lameenc)
     make web          # las páginas, con Jekyll
 
@@ -104,5 +104,5 @@ ahora y el tanque sigue recto; si solo está libre la primera y va a medio paso,
 - `tools/cartucho_run.py` ejecuta el cartucho en un Z80 escrito en Python, con el VDP de `tools/vdp.py`.
 - `tools/formatos.py` lee de la ROM, sin ejecutarla, los mapas, los gráficos, la dificultad, los puntos, los textos y
   los sonidos; `tests/test_formatos.py` lo compara con el cartucho en marcha.
-- `tools/guion.py` juega la GIF con las reglas del listado; `tools/imagenes.py` y `tools/sonidos.py` hacen las
+- `tools/guion.py` juega con las reglas del listado y `tools/escenas.py` graba las GIF; `tools/imagenes.py` y `tools/sonidos.py` hacen las
   imágenes y los MP3.

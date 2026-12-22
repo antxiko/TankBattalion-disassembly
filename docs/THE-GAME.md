@@ -24,8 +24,8 @@ destroy the eagle.
 
 The GIF is a real game: the cartridge runs in our Z80 and `tools/guion.py` plays it with the rules in the listing.
 It reads the tanks (0xE300 and 0xE340) and the shots (0xE440) from RAM and looks for a way to a place with an enemy
-in line without crossing any shot. It is the first 1,800 frames of round 1: nine tanks destroyed, none lost and the
-first upgrade.
+in line without crossing any shot. It is the whole of round 1, all 20 tanks, with nothing tampered with: it loses one
+tank, earns the first upgrade and ends as round 2 begins.
 
 ## The three enemy tanks
 
@@ -39,6 +39,17 @@ Every round brings the same ones in the same order (0x4704):
 
 All three move at the same speed: half a tile every eight frames. The player goes twice as fast
 (`turno`, 0x4FA6), and the player's shot moves 2 pixels per frame.
+
+![Class 3 in round 10](imagenes/clase3.gif)
+
+The class 3 tank in round 10, where it takes six shots and changes colour with each. To see it on its own, the other 19
+were marked as destroyed in RAM before starting.
+
+[![The changing colours](imagenes/colores.png)](imagenes/colores_1x1.png)
+![Class 2 flashing](imagenes/clase2.gif)
+
+Above, the four colours of class 2, which change every eight frames; below, those of class 3, from six shots left to
+one.
 
 ## The points
 
@@ -70,10 +81,20 @@ While the tank changes, for two seconds, everything stops and the enemy shots di
 upgrade carries over from round to round and is lost with the tank. If you reach the second one and lose the tank,
 you cannot earn another until the next round (0xE022).
 
+![Both upgrades](imagenes/mejoras.gif)
+
+Both upgrades in a row. They were not earned here: they were asked for in RAM (0xE020), at 2 and at 8 seconds, to show
+the two changes and the fast shot.
+
 ## The eagle
 
 It takes one shot per round: the first changes its colour and the second blows it up and ends the game, however many
 tanks you have left (`da_base`, 0x5BBC). Your own shots count too.
+
+![The eagle destroyed and GAME OVER](imagenes/aguila.gif)
+
+Here the player destroys it: two shots for the brick in the way, one that changes its colour and another that blows it
+up. GAME OVER and the return to the title follow.
 
 ## Lives
 
@@ -82,6 +103,11 @@ another at 70,000 and then every 70,000, up to 980,000 (`mira_vida_extra`, 0x57D
 
 After losing a tank the round goes on: the walls stay broken, the enemies already destroyed do not come back and the
 ones that were on screen join the queue again (`otra_vez`, 0x42A2).
+
+[![The spare tanks](imagenes/reserva.png)](imagenes/reserva_1x1.png)
+
+The panel shows the spare ones, not counting the one in play: up to six icons; with seven or more, a single one and the
+number (`pinta_reserva`, 0x5817).
 
 ## The rounds
 

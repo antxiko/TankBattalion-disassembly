@@ -26,6 +26,14 @@ time.
   (`cuatro_giros_32`, 0x52B5);
 - the points, from 30 to 5,000, made of small figures used only here (0x5544).
 
+![A class 1 tank](imagenes/estallido.gif)
+![The class 3 tank](imagenes/estallido_c3.gif)
+![The eagle](imagenes/estallido_aguila.gif)
+
+The three blasts, three times larger and at their own speed: a class 1 tank, the class 3 one and the eagle. First the
+tank turns into a crater made of characters; then the sprites, small, large and small again, eight frames each; and
+last the points, or the eagle in ruins (`explosion`, 0x5EC7).
+
 When there are many sprites on a line the VDP shows only four. `pon_sprite` (0x56F3) fills the list from the start in
 one frame and from the end in the next, so that the missing ones are not always the same.
 
@@ -34,7 +42,7 @@ one frame and from the end in the next, so that the missing ones are not always 
 [![The characters of the game](imagenes/caracteres.png)](imagenes/caracteres_1x1.png)
 [![The characters of the title](imagenes/caracteres_titulo.png)](imagenes/caracteres_titulo_1x1.png)
 
-On the left, those of the game; on the right, those of the title. The letters are stored only once and two lists say
+First, those of the game; then, those of the title. The letters are stored only once and two lists say
 which one goes into each character (0x51A9 and 0x51FB), so every text is already written in consecutive characters: to
 put up a sign it is enough to know the first one and how many there are (`pinta_textos`, 0x4503). Those of the game
 are loaded over those of the title and do not wipe what they do not cover: that is why bits of old signs remain.
